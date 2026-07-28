@@ -23,34 +23,55 @@ function ContactForm() {
 
     setStatus('sending')
     
-    // Dynamic API URL resolution: uses VITE_API_URL if set, localhost if local dev, else relative /api/contact
+    const formspreeId = import.meta.env.VITE_FORMSPREE_ID
+    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY
     const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
-    const targetUrl = apiBaseUrl 
-      ? `${apiBaseUrl}/api/contact`
-      : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-          ? 'http://127.0.0.1:8000/api/contact' 
-          : '/api/contact')
+    
+    let targetUrl = ''
+    let payload = {}
 
-    try {
-      const response = await fetch(targetUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.detail || 'Server responded with an error')
-      }
-
-      setStatus('success')
-      setFormData({ name: '', email: '', message: '' })
-    } catch (err) {
-      console.error('Contact form submission error:', err)
-      setStatus('error')
+    if (formspreeId) {
+      targetUrl = `https://formspree.io/f/${formspreeId}`
+      payload = { name: formData.name, email: formData.email, message: formData.message }
+    } else if (web3FormsKey) {
+      targetUrl = 'https://api.web3forms.com/submit'
+      payload = { access_key: web3FormsKey, name: formData.name, email: formData.email, message: formData.message }
+    } else if (apiBaseUrl) {
+      targetUrl = `${apiBaseUrl}/api/contact`
+      payload = formData
+    } else if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      targetUrl = 'http://127.0.0.1:8000/api/contact'
+      payload = formData
     }
+
+    if (targetUrl) {
+      try {
+        const response = await fetch(targetUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload),
+        })
+
+        if (response.ok) {
+          setStatus('success')
+          setFormData({ name: '', email: '', message: '' })
+          return
+        }
+      } catch (err) {
+        console.error('Contact API endpoint fetch failed, using fallback email handler:', err)
+      }
+    }
+
+    // Fallback: If static website has no active backend API or fetch failed, open mailto prefilled in user's email client
+    const mailtoSubject = encodeURIComponent(`New Portfolio Message from ${formData.name}`)
+    const mailtoBody = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)
+    window.location.href = `mailto:Varshithkumar815@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`
+
+    setStatus('success')
+    setFormData({ name: '', email: '', message: '' })
   }
 
   const handleKeyDown = (e) => {
