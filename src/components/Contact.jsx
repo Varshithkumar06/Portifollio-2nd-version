@@ -23,8 +23,16 @@ function ContactForm() {
 
     setStatus('sending')
     
+    // Dynamic API URL resolution: uses VITE_API_URL if set, localhost if local dev, else relative /api/contact
+    const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+    const targetUrl = apiBaseUrl 
+      ? `${apiBaseUrl}/api/contact`
+      : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+          ? 'http://127.0.0.1:8000/api/contact' 
+          : '/api/contact')
+
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/contact', {
+      const response = await fetch(targetUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -33,13 +41,14 @@ function ContactForm() {
       })
 
       if (!response.ok) {
-        throw new Error('Server responded with an error')
+        const errorData = await response.json().catch(() => ({}))
+        throw new Error(errorData.detail || 'Server responded with an error')
       }
 
       setStatus('success')
       setFormData({ name: '', email: '', message: '' })
     } catch (err) {
-      console.error(err)
+      console.error('Contact form submission error:', err)
       setStatus('error')
     }
   }
