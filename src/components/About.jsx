@@ -214,7 +214,7 @@ export default function About() {
                   Open Source Contributor & Developer Portals
                 </h4>
                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center', fontSize: '0.82rem' }}>
-                  <a href="https://github.com/Varshith10121901" target="_blank" rel="noreferrer" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'none', transition: 'var(--transition-smooth)' }} className="hover-underline">
+                  <a href="https://github.com/Varshithkumar06" target="_blank" rel="noreferrer" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'none', transition: 'var(--transition-smooth)' }} className="hover-underline">
                     GitHub
                   </a>
                   <span style={{ color: 'var(--text-muted)', opacity: 0.5 }}>|</span>

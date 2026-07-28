@@ -33,7 +33,7 @@ export default function Projects() {
       ],
       image: '/projects/AIAS image.png',
       linkDemo: 'https://aiasapp.me/',
-      linkRepo: 'https://github.com/Varshith10121901/AIAS',
+      linkRepo: 'https://github.com/Varshithkumar06/AIAS',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20, color: 'var(--secondary)' }}>
           <path d="M4.5 16.5c-1.5 1.25-2.5 3.5-2.5 3.5s2.25-1 3.5-2.5L18.5 4.5l-11 11z" />
@@ -63,7 +63,7 @@ export default function Projects() {
       ],
       image: '/projects/Images-Scanner-Before-Model-Training.png',
       linkDemo: '#',
-      linkRepo: 'https://github.com/Varshith10121901/Images-Scanner-Before-Model-Training',
+      linkRepo: 'https://github.com/Varshithkumar06/Images-Scanner-Before-Model-Training',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20, color: 'var(--secondary)' }}>
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
@@ -89,7 +89,7 @@ export default function Projects() {
       ],
       image: '/projects/agrilens image.png',
       linkDemo: '#',
-      linkRepo: 'https://github.com/Varshith10121901/Agrilens-GDG-Hackathon',
+      linkRepo: 'https://github.com/Varshithkumar06/Agrilens-GDG-Hackathon',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20, color: 'var(--secondary)' }}>
           <path d="M12 22V12m0 0C12 8.5 9 5.5 5 5m7 7c0-3.5 3-6.5 7-7" />
@@ -114,7 +114,7 @@ export default function Projects() {
       ],
       image: '/projects/Banking fruad detection.png',
       linkDemo: '#',
-      linkRepo: 'https://github.com/Varshith10121901/Bank-of-India-Hackathon',
+      linkRepo: 'https://github.com/Varshithkumar06/Bank-of-India-Hackathon',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20, color: 'var(--secondary)' }}>
           <rect x="3" y="11" width="18" height="11" rx="2" />
@@ -139,8 +139,8 @@ export default function Projects() {
         'Weather-aware crop advisory alerts and real-time chat with farming logs.'
       ],
       image: '/projects/google cohort 1.png',
-      linkDemo: 'https://github.com/Varshith10121901/Google-Cohort-1',
-      linkRepo: 'https://github.com/Varshith10121901/Google-Cohort-1',
+      linkDemo: 'https://github.com/Varshithkumar06/Google-Cohort-1',
+      linkRepo: 'https://github.com/Varshithkumar06/Google-Cohort-1',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20, color: 'var(--secondary)' }}>
           <path d="M18 10h-.08A7 7 0 0 0 4.75 8.75a6 6 0 0 0 .25 11.25H18a5 5 0 0 0 0-10z" />
@@ -166,7 +166,7 @@ export default function Projects() {
       ],
       image: '/projects/Google promptwars (1).png',
       linkDemo: '#',
-      linkRepo: 'https://github.com/Varshith10121901/Promptwar-challenge-3',
+      linkRepo: 'https://github.com/Varshithkumar06/Promptwar-challenge-3',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20, color: 'var(--secondary)' }}>
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />

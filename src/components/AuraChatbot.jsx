@@ -4,12 +4,12 @@ const KNOWLEDGE_BASE = [
   {
     keywords: ['project', 'work', 'portfolio', 'code', 'repo', 'github', 'links'],
     response: "Hii! Varshith has built several exciting AI and Full Stack applications that showcase his expertise in Generative AI, RAG systems, and cloud deployments. Here is a quick overview:\n\n" +
-              "• **SwarmAI Bernabeu Edition (Stadium-Controller)**: A decentralized crowd intelligence platform for smart stadium navigation. [Live Demo](https://stadium-swarmai.azurewebsites.net/dashboard) | [Source Code](https://github.com/Varshith10121901/AIAS)\n" +
-              "• **Images Scanner Preprocessing Pipeline**: A computer vision pipeline that automates image enhancement and dataset curation before CNN training. [Source Code](https://github.com/Varshith10121901/Images-Scanner-Before-Model-Training)\n" +
-              "• **Agrilens (GDG Hackathon)**: A leaf disease diagnostics platform utilizing computer vision, built during the 30-hour GDG Hackathon. [Source Code](https://github.com/Varshith10121901/Agrilens-GDG-Hackathon)\n" +
-              "• **Bank of India Fraud Detection**: An ML anomaly classifier built during the Bank of India Hackathon. [Source Code](https://github.com/Varshith10121901/Bank-of-India-Hackathon)\n" +
-              "• **AURA Lite (Google Cohort 1)**: An agricultural assistant integrating Gemini AI with FastAPI and Cloud Run. [Source Code](https://github.com/Varshith10121901/Google-Cohort-1)\n" +
-              "• **Promptwar Challenge 3**: Advanced prompt engineering and chains. [Source Code](https://github.com/Varshith10121901/Promptwar-challenge-3)\n\n" +
+              "• **SwarmAI Bernabeu Edition (Stadium-Controller)**: A decentralized crowd intelligence platform for smart stadium navigation. [Live Demo](https://stadium-swarmai.azurewebsites.net/dashboard) | [Source Code](https://github.com/Varshithkumar06/AIAS)\n" +
+              "• **Images Scanner Preprocessing Pipeline**: A computer vision pipeline that automates image enhancement and dataset curation before CNN training. [Source Code](https://github.com/Varshithkumar06/Images-Scanner-Before-Model-Training)\n" +
+              "• **Agrilens (GDG Hackathon)**: A leaf disease diagnostics platform utilizing computer vision, built during the 30-hour GDG Hackathon. [Source Code](https://github.com/Varshithkumar06/Agrilens-GDG-Hackathon)\n" +
+              "• **Bank of India Fraud Detection**: An ML anomaly classifier built during the Bank of India Hackathon. [Source Code](https://github.com/Varshithkumar06/Bank-of-India-Hackathon)\n" +
+              "• **AURA Lite (Google Cohort 1)**: An agricultural assistant integrating Gemini AI with FastAPI and Cloud Run. [Source Code](https://github.com/Varshithkumar06/Google-Cohort-1)\n" +
+              "• **Promptwar Challenge 3**: Advanced prompt engineering and chains. [Source Code](https://github.com/Varshithkumar06/Promptwar-challenge-3)\n\n" +
               "Which of these would you like to discuss further? Ask me about a specific project like 'SwarmAI' or 'Agrilens'!"
   },
   {
@@ -17,37 +17,37 @@ const KNOWLEDGE_BASE = [
     response: "**AIAS** is one of Varshith's flagship projects. It's an AI SaaS platform designed to help businesses orchestrate and automate their operations using intelligent agents, custom chat widgets, and automated task pipelines.\n\n" +
               "Varshith built the entire backend infrastructure and deployed it to Google Cloud. Here are the links if you'd like to check it out:\n" +
               "• [Live Demo Console](https://aiasapp.me/)\n" +
-              "• [Source Code Repository](https://github.com/Varshith10121901/AIAS)"
+              "• [Source Code Repository](https://github.com/Varshithkumar06/AIAS)"
   },
   {
     keywords: ['images-scanner', 'scanner', 'preprocess', 'dataset', 'cv', 'opencv', 'training'],
     response: "The **Images Scanner Preprocessing Pipeline** is a specialized computer vision workflow. Varshith built it to automate the tedious task of cleaning, normalizing, augmenting, and annotating raw image datasets before feeding them into deep learning CNN models.\n\n" +
               "It's highly efficient for preparing datasets in computer vision applications! You can explore the code here:\n" +
-              "• [Source Code Repository](https://github.com/Varshith10121901/Images-Scanner-Before-Model-Training)"
+              "• [Source Code Repository](https://github.com/Varshithkumar06/Images-Scanner-Before-Model-Training)"
   },
   {
     keywords: ['agrilens', 'agriculture', 'leaf', 'disease', 'crop', 'gdg', 'hackathon'],
     response: "**Agrilens** was built by Varshith during the intense **Build for Bengaluru GDG Hackathon** (a 30-hour continuous event at Reva University). It uses computer vision models to diagnose crop leaf diseases from photos and instantly recommends pathology-based treatments.\n\n" +
               "You can inspect the codebase here:\n" +
-              "• [Source Code Repository](https://github.com/Varshith10121901/Agrilens-GDG-Hackathon)"
+              "• [Source Code Repository](https://github.com/Varshithkumar06/Agrilens-GDG-Hackathon)"
   },
   {
     keywords: ['bank', 'fraud', 'boihackathon', 'transaction', 'banking'],
     response: "**Bank of India Hackathon** is a Machine Learning anomaly detection project. Varshith designed it to parse banking transaction logs, run anomalous classifications, and spot fraudulent transactions in real-time to bolster financial security.\n\n" +
               "Check out the repository:\n" +
-              "• [Source Code Repository](https://github.com/Varshith10121901/Bank-of-India-Hackathon)"
+              "• [Source Code Repository](https://github.com/Varshithkumar06/Bank-of-India-Hackathon)"
   },
   {
     keywords: ['google-cohort', 'cohort', 'aura', 'aura lite', 'google cohort'],
     response: "**AURA Lite** was developed during **Google's AI Cohort 1**. It is a smart farming advisor that integrates Gemini API models with FastAPI backends and is deployed natively on GCP Cloud Run. It helps farmers identify crops and get recommendations.\n\n" +
               "Here is the project link:\n" +
-              "• [Source Code Repository](https://github.com/Varshith10121901/Google-Cohort-1)"
+              "• [Source Code Repository](https://github.com/Varshithkumar06/Google-Cohort-1)"
   },
   {
     keywords: ['promptwar', 'prompt', 'challenge', 'promptwar-challenge-3'],
     response: "**Promptwar Challenge 3** highlights Varshith's advanced skills in prompt engineering, prompt chaining, and rapid prototyping. He achieved top rankings (Rank 322, 124, and 386) across these competitive developer hackathons.\n\n" +
               "Check out the prompt workflows:\n" +
-              "• [Source Code Repository](https://github.com/Varshith10121901/Promptwar-challenge-3)"
+              "• [Source Code Repository](https://github.com/Varshithkumar06/Promptwar-challenge-3)"
   },
   {
     keywords: ['skills', 'tech', 'python', 'fastapi', 'docker', 'gcp', 'tensorflow', 'gemini', 'javascript', 'html', 'css', 'stack'],
@@ -86,13 +86,13 @@ const KNOWLEDGE_BASE = [
               "• **Location**: Hubballi, Karnataka\n" +
               "• **Google Developer Profile**: [Profile Link](https://g.dev/thevk)\n" +
               "• **LinkedIn**: [Profile Link](https://www.linkedin.com/in/varshith-kumar-anand-7479b42a6)\n" +
-              "• **GitHub**: [Profile Link](https://github.com/Varshith10121901)\n" +
+              "• **GitHub**: [Profile Link](https://github.com/Varshithkumar06)\n" +
               "• **Twitter / X**: [@vars84141](https://x.com/vars84141)\n\n" +
               "You can also drop a message using the Contact Form on the page, and he will receive an instant email notification!"
   },
   {
     keywords: ['resume', 'cv', 'profile'],
-    response: "Sure! You can download Varshith's resume directly: [Download Final Resume](/Final_Resume.pdf). There is also a 'View Resume' button in the Hero section at the top of the page.\n\nAdditionally, you can view his [Google Developer Profile](https://g.dev/thevk), [GitHub](https://github.com/Varshith10121901), and [LinkedIn](https://www.linkedin.com/in/varshith-kumar-anand-7479b42a6) profiles."
+    response: "Sure! You can download Varshith's resume directly: [Download Final Resume](/Final_Resume.pdf). There is also a 'View Resume' button in the Hero section at the top of the page.\n\nAdditionally, you can view his [Google Developer Profile](https://g.dev/thevk), [GitHub](https://github.com/Varshithkumar06), and [LinkedIn](https://www.linkedin.com/in/varshith-kumar-anand-7479b42a6) profiles."
   },
   {
     keywords: ['hi', 'hello', 'hey', 'hii', 'greetings', 'who are you', 'name', 'biography', 'bio', 'about', 'vk', 'who is vk', 'varshith', 'varshith kumar', 'tell me about vk', 'introduce'],
@@ -121,62 +121,62 @@ const KNOWLEDGE_BASE = [
   {
     keywords: ['cnn', 'convolutional', 'convolutional neural network'],
     response: "Great pick! Varshith uses **Convolutional Neural Networks (CNNs)** directly in two projects:\n\n" +
-              "• **Images Scanner Preprocessing Pipeline** — Varshith built this specifically to clean and curate raw image datasets *before* feeding them into CNN models. It automates augmentation, normalization, and labelling so CNNs train faster and more accurately. [Source Code](https://github.com/Varshith10121901/Images-Scanner-Before-Model-Training)\n" +
-              "• **Agrilens (GDG Hackathon)** — Uses a CNN-based vision model to classify and diagnose crop leaf diseases from photos in real time. [Source Code](https://github.com/Varshith10121901/Agrilens-GDG-Hackathon)\n\n" +
+              "• **Images Scanner Preprocessing Pipeline** — Varshith built this specifically to clean and curate raw image datasets *before* feeding them into CNN models. It automates augmentation, normalization, and labelling so CNNs train faster and more accurately. [Source Code](https://github.com/Varshithkumar06/Images-Scanner-Before-Model-Training)\n" +
+              "• **Agrilens (GDG Hackathon)** — Uses a CNN-based vision model to classify and diagnose crop leaf diseases from photos in real time. [Source Code](https://github.com/Varshithkumar06/Agrilens-GDG-Hackathon)\n\n" +
               "Would you like to explore either project in more detail?"
   },
   {
     keywords: ['tensorflow', 'keras', 'deep learning', 'neural network'],
     response: "Varshith uses **TensorFlow** and **Keras** for his deep learning and computer vision work:\n\n" +
-              "• **Images Scanner Preprocessing Pipeline** — Handles image preprocessing to prepare datasets for TensorFlow model training workflows. [Source Code](https://github.com/Varshith10121901/Images-Scanner-Before-Model-Training)\n" +
-              "• **Agrilens** — The leaf disease classification model was trained using TensorFlow/Keras with custom CNN architecture. [Source Code](https://github.com/Varshith10121901/Agrilens-GDG-Hackathon)\n\n" +
+              "• **Images Scanner Preprocessing Pipeline** — Handles image preprocessing to prepare datasets for TensorFlow model training workflows. [Source Code](https://github.com/Varshithkumar06/Images-Scanner-Before-Model-Training)\n" +
+              "• **Agrilens** — The leaf disease classification model was trained using TensorFlow/Keras with custom CNN architecture. [Source Code](https://github.com/Varshithkumar06/Agrilens-GDG-Hackathon)\n\n" +
               "He's also familiar with transfer learning techniques and model evaluation using TensorFlow's built-in tools!"
   },
   {
     keywords: ['opencv', 'image processing', 'computer vision'],
     response: "Varshith applies **OpenCV** extensively in his computer vision projects:\n\n" +
-              "• **Images Scanner Preprocessing Pipeline** — OpenCV is the backbone for image reading, channel conversion, denoising, histogram equalization, and augmentation steps. [Source Code](https://github.com/Varshith10121901/Images-Scanner-Before-Model-Training)\n" +
-              "• **Agrilens** — Uses OpenCV for image capture handling and preprocessing before classification. [Source Code](https://github.com/Varshith10121901/Agrilens-GDG-Hackathon)\n\n" +
+              "• **Images Scanner Preprocessing Pipeline** — OpenCV is the backbone for image reading, channel conversion, denoising, histogram equalization, and augmentation steps. [Source Code](https://github.com/Varshithkumar06/Images-Scanner-Before-Model-Training)\n" +
+              "• **Agrilens** — Uses OpenCV for image capture handling and preprocessing before classification. [Source Code](https://github.com/Varshithkumar06/Agrilens-GDG-Hackathon)\n\n" +
               "Both projects demonstrate his hands-on CV pipeline experience!"
   },
   {
     keywords: ['rag', 'retrieval-augmented generation', 'retrieval augmented'],
     response: "**RAG (Retrieval-Augmented Generation)** is one of Varshith's core specializations:\n\n" +
-              "• **AIAS** — He designed and built custom RAG pipelines inside AIAS, allowing business chatbots to pull context from uploaded documents and knowledge bases, giving highly accurate, domain-specific AI responses. [Live Demo](https://aiasapp.me/) | [Source Code](https://github.com/Varshith10121901/AIAS)\n\n" +
+              "• **AIAS** — He designed and built custom RAG pipelines inside AIAS, allowing business chatbots to pull context from uploaded documents and knowledge bases, giving highly accurate, domain-specific AI responses. [Live Demo](https://aiasapp.me/) | [Source Code](https://github.com/Varshithkumar06/AIAS)\n\n" +
               "He uses vector embeddings, document chunking, and semantic search to power these retrieval systems — a key skill for modern GenAI applications!"
   },
   {
     keywords: ['langchain', 'lang chain', 'agent', 'agentic', 'llm', 'orchestration'],
     response: "Varshith leverages **LangChain** and **agentic AI** architectures in his flagship project:\n\n" +
-              "• **AIAS** — Built using LangChain for orchestrating multi-step AI workflows, creating autonomous agents that can browse, reason, and act on business tasks without manual intervention. [Live Demo](https://aiasapp.me/) | [Source Code](https://github.com/Varshith10121901/AIAS)\n\n" +
-              "He also explored advanced prompt chaining in his **Promptwar Challenge 3** entries. [Source Code](https://github.com/Varshith10121901/Promptwar-challenge-3)"
+              "• **AIAS** — Built using LangChain for orchestrating multi-step AI workflows, creating autonomous agents that can browse, reason, and act on business tasks without manual intervention. [Live Demo](https://aiasapp.me/) | [Source Code](https://github.com/Varshithkumar06/AIAS)\n\n" +
+              "He also explored advanced prompt chaining in his **Promptwar Challenge 3** entries. [Source Code](https://github.com/Varshithkumar06/Promptwar-challenge-3)"
   },
   {
     keywords: ['fastapi', 'api', 'backend', 'rest', 'flask'],
     response: "**FastAPI** is Varshith's primary backend framework:\n\n" +
-              "• **AIAS** — The entire AIAS platform backend is built with FastAPI, handling authentication, workflow triggers, agent APIs, and PostgreSQL queries. [Source Code](https://github.com/Varshith10121901/AIAS)\n" +
-              "• **AURA Lite (Google Cohort 1)** — FastAPI was used to build the farming advisory REST API exposed to the Gemini-powered frontend. [Source Code](https://github.com/Varshith10121901/Google-Cohort-1)\n\n" +
+              "• **AIAS** — The entire AIAS platform backend is built with FastAPI, handling authentication, workflow triggers, agent APIs, and PostgreSQL queries. [Source Code](https://github.com/Varshithkumar06/AIAS)\n" +
+              "• **AURA Lite (Google Cohort 1)** — FastAPI was used to build the farming advisory REST API exposed to the Gemini-powered frontend. [Source Code](https://github.com/Varshithkumar06/Google-Cohort-1)\n\n" +
               "He is also comfortable with Flask and building RESTful endpoints for any GenAI service!"
   },
   {
     keywords: ['docker', 'container', 'containerize', 'deployment'],
     response: "Varshith uses **Docker** to containerize and deploy all his production services:\n\n" +
               "• **AIAS** — Dockerized the full FastAPI + agent backend and deployed it via **Google Cloud Run**. This allows serverless, auto-scaling deployments without managing VMs. [Live Demo](https://aiasapp.me/)\n" +
-              "• **AURA Lite** — Also containerized with Docker for Cloud Run deployment. [Source Code](https://github.com/Varshith10121901/Google-Cohort-1)\n\n" +
+              "• **AURA Lite** — Also containerized with Docker for Cloud Run deployment. [Source Code](https://github.com/Varshithkumar06/Google-Cohort-1)\n\n" +
               "He writes clean Dockerfiles, manages environment configs, and handles container registries through GCP Artifact Registry!"
   },
   {
     keywords: ['gcp', 'google cloud', 'cloud run', 'vertex ai', 'compute engine', 'cloud'],
     response: "**Google Cloud Platform (GCP)** is Varshith's primary cloud infrastructure:\n\n" +
               "• **AIAS** — Fully deployed on GCP Cloud Run with Docker containers, handling real-time AI workflows at scale. [Live Demo](https://aiasapp.me/)\n" +
-              "• **AURA Lite** — Also hosted on GCP Cloud Run, integrating Vertex AI (Gemini) APIs for agricultural recommendations. [Source Code](https://github.com/Varshith10121901/Google-Cohort-1)\n\n" +
+              "• **AURA Lite** — Also hosted on GCP Cloud Run, integrating Vertex AI (Gemini) APIs for agricultural recommendations. [Source Code](https://github.com/Varshithkumar06/Google-Cohort-1)\n\n" +
               "He also earned the **Google Cloud Skills Boost** certification and attended the **Google Cloud Agentic AI Day** where he built AI agents on GCP!"
   },
   {
     keywords: ['gemini', 'generative ai', 'genai', 'openai', 'llm', 'vertex'],
     response: "**Gemini AI** and **Generative AI** is Varshith's primary specialization:\n\n" +
               "• **AIAS** — Integrates Gemini/OpenAI LLMs to power intelligent chatbots, auto-reasoning agents, and document QA systems. [Live Demo](https://aiasapp.me/)\n" +
-              "• **AURA Lite** — Uses Gemini API via Vertex AI to provide smart farming advisories. [Source Code](https://github.com/Varshith10121901/Google-Cohort-1)\n\n" +
+              "• **AURA Lite** — Uses Gemini API via Vertex AI to provide smart farming advisories. [Source Code](https://github.com/Varshithkumar06/Google-Cohort-1)\n\n" +
               "He also won badges and certifications from **Google's Generative AI learning pathway** and actively competed in **OpenAI x NxtWave Buildathons**!"
   },
   {
@@ -189,14 +189,14 @@ const KNOWLEDGE_BASE = [
   {
     keywords: ['postgresql', 'postgres', 'sql', 'database', 'psycopg2'],
     response: "Varshith works with **PostgreSQL** for production data management:\n\n" +
-              "• **AIAS** — Uses PostgreSQL (via psycopg2) to store user data, chat histories, workflow configurations, and agent states. The database queries are optimized for low-latency API responses. [Source Code](https://github.com/Varshith10121901/AIAS)\n\n" +
+              "• **AIAS** — Uses PostgreSQL (via psycopg2) to store user data, chat histories, workflow configurations, and agent states. The database queries are optimized for low-latency API responses. [Source Code](https://github.com/Varshithkumar06/AIAS)\n\n" +
               "He designs clean schema structures, writes optimized SQL queries, and handles connection pooling for high-traffic backend services!"
   },
   {
     keywords: ['machine learning', 'ml', 'scikit', 'anomaly', 'classification', 'regression'],
     response: "Varshith applies **Machine Learning** models across several projects:\n\n" +
-              "• **Bank of India Hackathon** — Built an ML-based fraud detection system that classifies anomalous banking transactions using supervised learning. [Source Code](https://github.com/Varshith10121901/Bank-of-India-Hackathon)\n" +
-              "• **Agrilens** — Uses ML classification models on leaf images to diagnose crop diseases. [Source Code](https://github.com/Varshith10121901/Agrilens-GDG-Hackathon)\n\n" +
+              "• **Bank of India Hackathon** — Built an ML-based fraud detection system that classifies anomalous banking transactions using supervised learning. [Source Code](https://github.com/Varshithkumar06/Bank-of-India-Hackathon)\n" +
+              "• **Agrilens** — Uses ML classification models on leaf images to diagnose crop diseases. [Source Code](https://github.com/Varshithkumar06/Agrilens-GDG-Hackathon)\n\n" +
               "He is experienced in model training, evaluation metrics, and deploying ML models as REST APIs!"
   },
   {
@@ -205,7 +205,7 @@ const KNOWLEDGE_BASE = [
               "• All his projects are hosted on **GitHub** with clean commit histories and proper branch management.\n" +
               "• He uses **Linux terminals** for SSH-based server management, package installations, and script automation.\n" +
               "• His deployment workflows on GCP use automated Cloud Build triggers for CI/CD pipelines.\n\n" +
-              "Check out his GitHub for all repositories: [GitHub Profile](https://github.com/Varshith10121901)"
+              "Check out his GitHub for all repositories: [GitHub Profile](https://github.com/Varshithkumar06)"
   }
 ]
 
