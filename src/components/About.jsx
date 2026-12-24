@@ -20,43 +20,58 @@ const CERTIFICATES_DRIVE_URL = 'https://drive.google.com/file/d/1a2FXarKfzqS9XJ3
 const certificatesData = [
   {
     title: 'Google GDG Bengaluru – Build for Bengaluru',
-    description: 'Certificate of Participation · 30-hour hackathon organized by GDG Bengaluru (with GDG On Campus REVA University & Rotaract Club of Bangalore) on April 25th & 26th at Reva University (#BuildwithAI).',
+    type: 'Participation',
+    description: '30-hour hackathon organized by GDG Bengaluru (with GDG On Campus REVA University & Rotaract Club of Bangalore) on April 25th & 26th at Reva University (#BuildwithAI).',
   },
   {
-    title: 'PromptWars Virtual – Challenge 1 (Top 400 Leaderboard)',
-    description: 'Certificate of Achievement · Google for Developers x Hack2skill · Earned a definitive position within the Top 400 Leaderboard for Challenge 1 building functional, value-driven Generative AI applications. Issued 04/08/2026 | ID: 2026H2S04PWVCHL1-AT00236.',
+    title: 'PromptWars Virtual – Challenge 1',
+    type: 'Achievement',
+    description: 'Google for Developers x Hack2skill · Ranked in the Top 400 Leaderboard building functional Generative AI applications.',
+    meta: '04/08/2026 · ID: 2026H2S04PWVCHL1-AT00236',
   },
   {
     title: 'Google Cloud Agentic AI Day',
-    description: 'Certificate of Participation · Google Cloud x Hack2skill · Submitted an innovative Agentic AI idea harnessing intelligent agents to address real-world problems. ID: 2025H2S06AID-I26971.',
+    type: 'Participation',
+    description: 'Google Cloud x Hack2skill · Submitted an innovative Agentic AI idea addressing real-world problems.',
+    meta: 'ID: 2025H2S06AID-I26971',
   },
   {
-    title: 'Bharatiya Antariksh Hackathon 2026 (ISRO)',
-    description: 'Certificate of Participation · Presented by Indian Space Research Organisation (ISRO), powered by Hack2skill · Recognized for participation and successful idea submission solving real-world space challenges. ID: 2026H2S06BAH-P06615.',
+    title: 'Bharatiya Antariksh Hackathon 2026',
+    type: 'Participation',
+    description: 'Indian Space Research Organisation (ISRO) x Hack2skill · Successful idea submission solving real-world space challenges.',
+    meta: 'ID: 2026H2S06BAH-P06615',
   },
   {
     title: 'LEAP Hackathon 2026-27 – Hubballi',
-    description: 'Participant · Government of Karnataka (Dept. of E, IT & Bt), K-tech, Startup Karnataka, LEAP & TiE Bangalore · Hackathon Series 2026-27, Hubballi.',
+    type: 'Participant',
+    description: 'Govt. of Karnataka (Dept. of E, IT & Bt), K-tech, Startup Karnataka, LEAP & TiE Bangalore · Hackathon Series 2026-27.',
   },
   {
-    title: 'OpenAI Academy x NxtWave Regional Buildathon – Karnataka',
-    description: 'Certificate of Participation · 2-day regional buildathon as part of the OpenAI Academy learning community, issued by NxtWave. Issued 7-Dec-2025.',
+    title: 'OpenAI Academy x NxtWave Buildathon',
+    type: 'Participation',
+    description: '2-day regional buildathon in Karnataka as part of the OpenAI Academy learning community, issued by NxtWave.',
+    meta: 'Issued: 7-Dec-2025',
   },
   {
-    title: 'Google Cloud Gen AI Academy APAC 2026 – Cohort 2 Hackathon',
-    description: 'Certificate of Participation · Google Cloud x Hack2skill · Applied Generative AI and Google Cloud technologies to build innovative solutions for real-world challenges. Date 31/08/2026 | ID: 2026H2S08GCGENAIAPACC2H-P00079.',
+    title: 'Google Cloud Gen AI Academy APAC – Cohort 2',
+    type: 'Participation',
+    description: 'Google Cloud x Hack2skill · Applied Generative AI and Google Cloud technologies to real-world challenges.',
+    meta: '31/08/2026 · ID: 2026H2S08GCGENAIAPACC2H-P00079',
   },
   {
     title: 'LEAP Hackathon 2026-27 – Tumakuru',
-    description: 'Participant · Government of Karnataka (Dept. of E, IT & Bt), K-tech, Startup Karnataka, LEAP & TiE Bangalore · Hackathon Series 2026-27, Tumakuru.',
+    type: 'Participant',
+    description: 'Govt. of Karnataka (Dept. of E, IT & Bt), K-tech, Startup Karnataka, LEAP & TiE Bangalore · Hackathon Series 2026-27.',
   },
   {
     title: 'OpenAI x GeeksforGeeks – Build with Codex',
-    description: 'Certificate of Completion · Took part in Build with Codex, organised by GeeksforGeeks in collaboration with OpenAI, and built a project using Codex.',
+    type: 'Completion',
+    description: 'Took part in Build with Codex, organised by GeeksforGeeks in collaboration with OpenAI, and built a project using Codex.',
   },
   {
     title: 'Adobe University Hackathon',
-    description: 'Certificate of Participation · Adobe & Unstop · Participated representing KLE Technological University (KLE Tech), Hubli.',
+    type: 'Participation',
+    description: 'Adobe & Unstop · Participated representing KLE Technological University (KLE Tech), Hubli.',
   },
 ]
 
@@ -355,60 +370,6 @@ export default function About() {
               </div>
             </div>
           </MotionGlowCard>
-
-          {/* Certifications Block inside GlowCard */}
-          <MotionGlowCard
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-          >
-            <div style={{ padding: '2.5rem', textAlign: 'left' }}>
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '1.5rem', marginBottom: '1.25rem' }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--primary)' }}>
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-                Certifications
-              </h3>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-                {certificatesData.map((cert) => (
-                  <div key={cert.title} className="cert-item-row">
-                    <div>
-                      <h4 style={{ fontSize: '0.98rem', color: 'var(--text-bright)', marginBottom: '0.25rem' }}>
-                        {cert.title}
-                      </h4>
-                      <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.45' }}>
-                        {cert.description}
-                      </p>
-                    </div>
-                    <a
-                      href={CERTIFICATES_DRIVE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cert-preview-btn"
-                    >
-                      VIEW
-                    </a>
-                  </div>
-                ))}
-              </div>
-
-              <a
-                href={CERTIFICATES_DRIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cert-view-all-btn"
-              >
-                View All Certificates
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-              </a>
-            </div>
-          </MotionGlowCard>
         </div>
 
         {/* Right Column: Skills */}
@@ -444,6 +405,58 @@ export default function About() {
               </div>
             </MotionGlowCard>
           ))}
+        </div>
+      </div>
+
+      {/* Full-width Certifications Grid: 5 cards per row + one large View All button */}
+      <div className="certs-section">
+        <div className="certs-header">
+          <h3 className="certs-heading">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--primary)' }}>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Certifications
+          </h3>
+          <p className="certs-subtitle">10 verified hackathons, buildathons, and AI challenges.</p>
+        </div>
+
+        <div className="certs-grid">
+          {certificatesData.map((cert, idx) => (
+            <MotionGlowCard
+              key={cert.title}
+              className="cert-card-wrapper"
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: (idx % 5) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="cert-card">
+                <div className="cert-card-top">
+                  <span className="cert-card-index">{String(idx + 1).padStart(2, '0')}</span>
+                  <span className="cert-card-type">{cert.type}</span>
+                </div>
+                <h4 className="cert-card-title">{cert.title}</h4>
+                <p className="cert-card-desc">{cert.description}</p>
+                {cert.meta && <span className="cert-card-meta">{cert.meta}</span>}
+              </div>
+            </MotionGlowCard>
+          ))}
+        </div>
+
+        <div className="certs-cta">
+          <a
+            href={CERTIFICATES_DRIVE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cert-view-all-btn-lg"
+          >
+            View All Certificates
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>
