@@ -270,8 +270,9 @@ const PLACEHOLDER_KEYWORDS = ['VK', 'certificates', 'skills', 'AIAS', 'MCA', 'pr
 const PILL_LABELS = ['Aura-Mini', 'Ask me anything', '10 Certificates', 'Explore Skills', 'View Projects']
 
 export default function AuraChatbot() {
-  // 'collapsed' = compact pill, 'input' = wide input bar on hover, 'expanded' = full chatbox after send
+  // 'collapsed' = compact pill, 'input' = wide input bar on first hover, 'expanded' = full chatbox
   const [viewMode, setViewMode] = useState('collapsed')
+  const [hasChatted, setHasChatted] = useState(false)
   const [pillLabelIdx, setPillLabelIdx] = useState(0)
   const [inputVal, setInputVal] = useState('')
   const [messages, setMessages] = useState([
@@ -287,6 +288,11 @@ export default function AuraChatbot() {
   const collapseTimerRef = useRef(null)
   const streamIntervalRef = useRef(null)
 
+  const hasChattedRef = useRef(false)
+  useEffect(() => {
+    hasChattedRef.current = hasChatted
+  }, [hasChatted])
+
   const clearCollapseTimer = () => {
     if (collapseTimerRef.current) {
       clearTimeout(collapseTimerRef.current)
@@ -299,9 +305,19 @@ export default function AuraChatbot() {
     setViewMode('collapsed')
   }
 
+  const openFromPill = () => {
+    clearCollapseTimer()
+    if (hasChatted) {
+      setViewMode('expanded')
+    } else {
+      setViewMode('input')
+      setTimeout(() => inputRef.current?.focus(), 160)
+    }
+  }
+
   const handleMouseEnter = () => {
     clearCollapseTimer()
-    setViewMode((prev) => (prev === 'collapsed' ? 'input' : prev))
+    setViewMode((prev) => (prev === 'collapsed' ? (hasChatted ? 'expanded' : 'input') : prev))
   }
 
   const handleMouseLeave = () => {
@@ -423,6 +439,7 @@ export default function AuraChatbot() {
     const handleOpen = (e) => {
       clearCollapseTimer()
       if (e.detail?.query) {
+        setHasChatted(true)
         setViewMode('expanded')
         const queryText = e.detail.query
         
@@ -451,7 +468,7 @@ export default function AuraChatbot() {
           streamBotResponse(matchedResponse, 20)
         }, 600)
       } else if (e.detail?.focusInput) {
-        setViewMode('input')
+        setViewMode(hasChattedRef.current ? 'expanded' : 'input')
         setTimeout(() => {
           if (inputRef.current) inputRef.current.focus()
         }, 180)
@@ -475,6 +492,7 @@ export default function AuraChatbot() {
     const userMessage = inputVal.trim()
     setMessages((prev) => [...prev, { sender: 'user', text: userMessage }])
     setInputVal('')
+    setHasChatted(true)
     setViewMode('expanded')
     setIsTyping(true)
 
@@ -583,17 +601,11 @@ export default function AuraChatbot() {
             role="button"
             tabIndex={0}
             aria-label="Open Aura-Mini prompt bar"
-            onClick={() => {
-              clearCollapseTimer()
-              setViewMode('input')
-              setTimeout(() => inputRef.current?.focus(), 160)
-            }}
+            onClick={openFromPill}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault()
-                clearCollapseTimer()
-                setViewMode('input')
-                setTimeout(() => inputRef.current?.focus(), 160)
+                openFromPill()
               }
             }}
           >
