@@ -102,25 +102,25 @@ export default function Navbar() {
           <li>
             <div className="swarm-btn-wrapper">
               <a 
-                href="https://stadium-swarmai.azurewebsites.net/dashboard" 
+                href="https://www.aurav3.in" 
                 target="_blank" 
-                rel="noreferrer" 
+                rel="noopener noreferrer" 
                 className="btn-secondary"
                 style={{ padding: '0.5rem 1rem', fontSize: '0.85rem', textDecoration: 'none' }}
               >
-                Launch Swarm AI
+                Launch Aura
               </a>
 
               {/* Hover Preview Card */}
               <div className="swarm-hover-card">
                 <div className="swarm-card-header">
                   <span className="swarm-card-title">
-                    ⚡ Stadium-Controller
+                    Aura V3
                   </span>
-                  <span className="swarm-card-badge">Bernabeu Edition</span>
+                  <span className="swarm-card-badge">aurav3.in</span>
                 </div>
                 <p className="swarm-card-desc">
-                  SwarmAI Bernabeu Edition is a decentralized crowd intelligence and smart stadium navigation platform built for high-capacity venues. By converting attendee smartphones into peer-to-peer AI swarm nodes, it dynamically reroutes foot traffic, resolves gate bottlenecks, and optimizes real-time arena evacuation safety.
+                  What if your AI agent used your computer better than you?
                 </p>
               </div>
             </div>
@@ -167,14 +167,14 @@ export default function Navbar() {
             </li>
             <li>
               <a
-                href="https://stadium-swarmai.azurewebsites.net/dashboard"
+                href="https://www.aurav3.in"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn-secondary"
                 style={{ width: '100%', justifyContent: 'center', marginTop: '1rem', textDecoration: 'none' }}
                 onClick={() => setIsOpen(false)}
               >
-                Launch Swarm AI
+                Launch Aura
               </a>
             </li>
           </ul>
