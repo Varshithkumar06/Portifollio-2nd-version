@@ -1,8 +1,15 @@
 import { useState, useRef, useEffect } from 'react'
 
-const CERTIFICATES_DRIVE_URL = 'https://drive.google.com/file/d/1a2FXarKfzqS9XJ32OcA0EtBZnbPMTv5b/view?usp=sharing'
+const CERTIFICATES_DRIVE_URL = 'https://drive.google.com/file/d/1G0GQgawHErhjoo6P3YZi03LhcH1aTXAW/view?usp=sharing'
 
 const KNOWLEDGE_BASE = [
+  {
+    keywords: ['claude', 'claude academy', 'claude code', 'anthropic'],
+    response: "**Claude Academy – Claude Code in Action** (Course Completion Badge):\n\n" +
+              "• Completed **Claude Code in action** from Claude Academy.\n" +
+              "• **Issued**: December 23, 2026 | **Verify**: [Badge Verification](https://academy.claude.com/verify/1f55ed4315a76226b4a2bafa4f4d8558)\n" +
+              `• [View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
   {
     keywords: ['promptwar', 'promptwars', 'prompt war', 'leaderboard', 'top 400', 'challenge 1'],
     response: "**PromptWars Virtual – Challenge 1 (Certificate of Achievement)** — Google for Developers x Hack2skill:\n\n" +
@@ -53,17 +60,18 @@ const KNOWLEDGE_BASE = [
   },
   {
     keywords: ['certificate', 'certificates', 'certification', 'certifications', 'achievements', 'skills boost', 'buildathon', 'hackathon', 'hackathons'],
-    response: "Varshith holds **10 verified hackathon, buildathon, and AI certificates**:\n\n" +
-              "• **Google GDG Bengaluru – Build for Bengaluru**: 30-hour #BuildwithAI hackathon at Reva University (April 25–26).\n" +
+    response: "Varshith holds **11 verified course, hackathon, buildathon, and AI certificates**:\n\n" +
               "• **PromptWars Virtual – Challenge 1 (Achievement)**: Top 400 Leaderboard, Google for Developers x Hack2skill (04/08/2026 | ID: 2026H2S04PWVCHL1-AT00236).\n" +
-              "• **Google Cloud Agentic AI Day**: Hack2skill, innovative Agentic AI idea submission (ID: 2025H2S06AID-I26971).\n" +
-              "• **Bharatiya Antariksh Hackathon 2026 (ISRO)**: Hack2skill, space challenges idea submission (ID: 2026H2S06BAH-P06615).\n" +
-              "• **LEAP Hackathon 2026-27 – Hubballi**: Govt. of Karnataka, K-tech, Startup Karnataka, LEAP & TiE Bangalore.\n" +
+              "• **Claude Academy – Claude Code in Action (Completion)**: Issued December 23, 2026. [Verify Badge](https://academy.claude.com/verify/1f55ed4315a76226b4a2bafa4f4d8558)\n" +
+              "• **Google GDG Bengaluru – Build for Bengaluru**: 30-hour #BuildwithAI hackathon at Reva University (April 25–26).\n" +
               "• **OpenAI Academy x NxtWave Regional Buildathon – Karnataka**: 2-day buildathon (7-Dec-2025).\n" +
-              "• **Google Cloud Gen AI Academy APAC 2026 – Cohort 2**: Hack2skill (31/08/2026 | ID: 2026H2S08GCGENAIAPACC2H-P00079).\n" +
+              "• **LEAP Hackathon 2026-27 – Hubballi**: Govt. of Karnataka, K-tech, Startup Karnataka, LEAP & TiE Bangalore.\n" +
               "• **LEAP Hackathon 2026-27 – Tumakuru**: Govt. of Karnataka, K-tech, Startup Karnataka, LEAP & TiE Bangalore.\n" +
-              "• **OpenAI x GeeksforGeeks – Build with Codex**: Certificate of Completion, built a project using Codex.\n" +
-              "• **Adobe University Hackathon**: Adobe & Unstop, representing KLE Tech Hubli.\n\n" +
+              "• **Adobe University Hackathon**: Adobe & Unstop, representing KLE Tech Hubli.\n" +
+              "• **Google Cloud Gen AI Academy APAC 2026 – Cohort 2**: Hack2skill (31/08/2026 | ID: 2026H2S08GCGENAIAPACC2H-P00079).\n" +
+              "• **Bharatiya Antariksh Hackathon 2026 (ISRO)**: Hack2skill, space challenges idea submission (ID: 2026H2S06BAH-P06615).\n" +
+              "• **Google Cloud Agentic AI Day**: Hack2skill, innovative Agentic AI idea submission (ID: 2025H2S06AID-I26971).\n" +
+              "• **OpenAI x GeeksforGeeks – Build with Codex**: Certificate of Completion, built a project using Codex.\n\n" +
               `[View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
   },
   {
@@ -267,7 +275,7 @@ const KNOWLEDGE_BASE = [
 ]
 
 const PLACEHOLDER_KEYWORDS = ['VK', 'certificates', 'skills', 'AIAS', 'MCA', 'projects']
-const PILL_LABELS = ['Aura-Mini', 'Ask me anything', '10 Certificates', 'Explore Skills', 'View Projects']
+const PILL_LABELS = ['Aura-Mini', 'Ask me anything', '11 Certificates', 'Explore Skills', 'View Projects']
 
 export default function AuraChatbot() {
   // 'collapsed' = compact pill, 'input' = wide input bar on first hover, 'expanded' = full chatbox
@@ -278,7 +286,7 @@ export default function AuraChatbot() {
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "Hii! I'm Aura-Mini, Varshith's console agent. Ask me anything about Varshith's 10 certificates, skills, or projects!"
+      text: "Hii! I'm Aura-Mini, Varshith's console agent. Ask me anything about Varshith's 11 certificates, skills, or projects!"
     }
   ])
   const [isTyping, setIsTyping] = useState(false)
@@ -511,7 +519,7 @@ export default function AuraChatbot() {
       }
 
       if (!matchedResponse) {
-        matchedResponse = "Hii! I'm not fully sure about that detail, but I can tell you all about Varshith's 10 certificates, his skills (AI/ML, FastAPI, PostgreSQL, AWS, GCP, Docker), his key AI projects (like AIAS or Agrilens), or how to contact him directly! What would you like to know?"
+        matchedResponse = "Hii! I'm not fully sure about that detail, but I can tell you all about Varshith's 11 certificates, his skills (AI/ML, FastAPI, PostgreSQL, AWS, GCP, Docker), his key AI projects (like AIAS or Agrilens), or how to contact him directly! What would you like to know?"
       }
 
       streamBotResponse(matchedResponse, 15)

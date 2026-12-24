@@ -15,14 +15,9 @@ import {
 
 const MotionGlowCard = motion(GlowCard)
 
-const CERTIFICATES_DRIVE_URL = 'https://drive.google.com/file/d/1a2FXarKfzqS9XJ32OcA0EtBZnbPMTv5b/view?usp=sharing'
+const CERTIFICATES_DRIVE_URL = 'https://drive.google.com/file/d/1G0GQgawHErhjoo6P3YZi03LhcH1aTXAW/view?usp=sharing'
 
 const certificatesData = [
-  {
-    title: 'GDG Bengaluru – Build for Bengaluru',
-    type: 'Participation',
-    description: '30-hour #BuildwithAI hackathon at Reva University (Apr 25–26).',
-  },
   {
     title: 'PromptWars Virtual – Challenge 1',
     type: 'Achievement',
@@ -30,21 +25,15 @@ const certificatesData = [
     meta: '04/08/2026 · 2026H2S04PWVCHL1-AT00236',
   },
   {
-    title: 'Google Cloud Agentic AI Day',
-    type: 'Participation',
-    description: 'Agentic AI idea submission · Google Cloud x Hack2skill.',
-    meta: '2025H2S06AID-I26971',
+    title: 'Claude Academy – Claude Code in Action',
+    type: 'Completion',
+    description: 'Course Completion Badge · Claude Academy.',
+    meta: 'Dec 23, 2026 · 1f55ed4315a76226b4a2bafa4f4d8558',
   },
   {
-    title: 'Bharatiya Antariksh Hackathon 2026',
+    title: 'GDG Bengaluru – Build for Bengaluru',
     type: 'Participation',
-    description: 'ISRO x Hack2skill · Space challenges idea submission.',
-    meta: '2026H2S06BAH-P06615',
-  },
-  {
-    title: 'LEAP Hackathon 2026-27 – Hubballi',
-    type: 'Participant',
-    description: 'Govt. of Karnataka, K-tech, Startup Karnataka & TiE Bangalore.',
+    description: '30-hour #BuildwithAI hackathon at Reva University (Apr 25–26).',
   },
   {
     title: 'OpenAI x NxtWave Buildathon',
@@ -53,10 +42,9 @@ const certificatesData = [
     meta: '7-Dec-2025',
   },
   {
-    title: 'Gen AI Academy APAC – Cohort 2',
-    type: 'Participation',
-    description: 'Google Cloud x Hack2skill · GenAI hackathon.',
-    meta: '31/08/2026 · 2026H2S08GCGENAIAPACC2H-P00079',
+    title: 'LEAP Hackathon 2026-27 – Hubballi',
+    type: 'Participant',
+    description: 'Govt. of Karnataka, K-tech, Startup Karnataka & TiE Bangalore.',
   },
   {
     title: 'LEAP Hackathon 2026-27 – Tumakuru',
@@ -64,14 +52,32 @@ const certificatesData = [
     description: 'Govt. of Karnataka, K-tech, Startup Karnataka & TiE Bangalore.',
   },
   {
-    title: 'OpenAI x GfG – Build with Codex',
-    type: 'Completion',
-    description: 'Built a project using Codex · GeeksforGeeks x OpenAI.',
-  },
-  {
     title: 'Adobe University Hackathon',
     type: 'Participation',
     description: 'Adobe & Unstop · Represented KLE Tech, Hubli.',
+  },
+  {
+    title: 'Gen AI Academy APAC – Cohort 2',
+    type: 'Participation',
+    description: 'Google Cloud x Hack2skill · GenAI hackathon.',
+    meta: '31/08/2026 · 2026H2S08GCGENAIAPACC2H-P00079',
+  },
+  {
+    title: 'Bharatiya Antariksh Hackathon 2026',
+    type: 'Participation',
+    description: 'ISRO x Hack2skill · Space challenges idea submission.',
+    meta: '2026H2S06BAH-P06615',
+  },
+  {
+    title: 'Google Cloud Agentic AI Day',
+    type: 'Participation',
+    description: 'Agentic AI idea submission · Google Cloud x Hack2skill.',
+    meta: '2025H2S06AID-I26971',
+  },
+  {
+    title: 'OpenAI x GfG – Build with Codex',
+    type: 'Completion',
+    description: 'Built a project using Codex · GeeksforGeeks x OpenAI.',
   },
 ]
 
@@ -417,7 +423,7 @@ export default function About() {
             </svg>
             Certifications
           </h3>
-          <p className="certs-subtitle">10 verified hackathons, buildathons, and AI challenges.</p>
+          <p className="certs-subtitle">11 verified courses, hackathons, buildathons, and AI challenges.</p>
         </div>
 
         <div className="certs-grid">
