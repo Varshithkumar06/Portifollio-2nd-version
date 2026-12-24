@@ -2364,12 +2364,40 @@ section.visible {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  text-decoration: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: var(--transition-smooth);
 }
 
 .cert-preview-btn:hover {
   filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.cert-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: var(--transition-smooth);
+}
+
+.cert-view-all-btn:hover {
+  filter: brightness(1.12);
   transform: translateY(-1px);
 }
 

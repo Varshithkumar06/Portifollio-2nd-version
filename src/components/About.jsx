@@ -1,5 +1,4 @@
 import { useEffect, useState, useRef } from 'react'
-import { createPortal } from 'react-dom'
 import { motion, useInView } from 'framer-motion'
 import GlowCard from './GlowCard'
 import { 
@@ -15,6 +14,51 @@ import {
 } from './Logos'
 
 const MotionGlowCard = motion(GlowCard)
+
+const CERTIFICATES_DRIVE_URL = 'https://drive.google.com/file/d/1a2FXarKfzqS9XJ32OcA0EtBZnbPMTv5b/view?usp=sharing'
+
+const certificatesData = [
+  {
+    title: 'Google GDG Bengaluru – Build for Bengaluru',
+    description: 'Certificate of Participation · 30-hour hackathon organized by GDG Bengaluru (with GDG On Campus REVA University & Rotaract Club of Bangalore) on April 25th & 26th at Reva University (#BuildwithAI).',
+  },
+  {
+    title: 'PromptWars Virtual – Challenge 1 (Top 400 Leaderboard)',
+    description: 'Certificate of Achievement · Google for Developers x Hack2skill · Earned a definitive position within the Top 400 Leaderboard for Challenge 1 building functional, value-driven Generative AI applications. Issued 04/08/2026 | ID: 2026H2S04PWVCHL1-AT00236.',
+  },
+  {
+    title: 'Google Cloud Agentic AI Day',
+    description: 'Certificate of Participation · Google Cloud x Hack2skill · Submitted an innovative Agentic AI idea harnessing intelligent agents to address real-world problems. ID: 2025H2S06AID-I26971.',
+  },
+  {
+    title: 'Bharatiya Antariksh Hackathon 2026 (ISRO)',
+    description: 'Certificate of Participation · Presented by Indian Space Research Organisation (ISRO), powered by Hack2skill · Recognized for participation and successful idea submission solving real-world space challenges. ID: 2026H2S06BAH-P06615.',
+  },
+  {
+    title: 'LEAP Hackathon 2026-27 – Hubballi',
+    description: 'Participant · Government of Karnataka (Dept. of E, IT & Bt), K-tech, Startup Karnataka, LEAP & TiE Bangalore · Hackathon Series 2026-27, Hubballi.',
+  },
+  {
+    title: 'OpenAI Academy x NxtWave Regional Buildathon – Karnataka',
+    description: 'Certificate of Participation · 2-day regional buildathon as part of the OpenAI Academy learning community, issued by NxtWave. Issued 7-Dec-2025.',
+  },
+  {
+    title: 'Google Cloud Gen AI Academy APAC 2026 – Cohort 2 Hackathon',
+    description: 'Certificate of Participation · Google Cloud x Hack2skill · Applied Generative AI and Google Cloud technologies to build innovative solutions for real-world challenges. Date 31/08/2026 | ID: 2026H2S08GCGENAIAPACC2H-P00079.',
+  },
+  {
+    title: 'LEAP Hackathon 2026-27 – Tumakuru',
+    description: 'Participant · Government of Karnataka (Dept. of E, IT & Bt), K-tech, Startup Karnataka, LEAP & TiE Bangalore · Hackathon Series 2026-27, Tumakuru.',
+  },
+  {
+    title: 'OpenAI x GeeksforGeeks – Build with Codex',
+    description: 'Certificate of Completion · Took part in Build with Codex, organised by GeeksforGeeks in collaboration with OpenAI, and built a project using Codex.',
+  },
+  {
+    title: 'Adobe University Hackathon',
+    description: 'Certificate of Participation · Adobe & Unstop · Participated representing KLE Technological University (KLE Tech), Hubli.',
+  },
+]
 
 function Counter({ value, suffix = '', duration = 1.5 }) {
   const [count, setCount] = useState(() => {
@@ -69,23 +113,11 @@ function Counter({ value, suffix = '', duration = 1.5 }) {
 }
 
 export default function About() {
-  const [activeCert, setActiveCert] = useState(null)
-
   const handleSkillClick = (skillName) => {
     window.dispatchEvent(new CustomEvent('open-aura-chatbot', {
       detail: { query: skillName }
     }))
   }
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setActiveCert(null)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
 
   const skillsData = [
     {
@@ -339,102 +371,45 @@ export default function About() {
                 Certifications
               </h3>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                {/* Google Hackathon */}
-                <div className="cert-item-row">
-                  <div>
-                    <h4 style={{ fontSize: '1.02rem', color: 'var(--text-bright)', marginBottom: '0.25rem' }}>
-                      Google GDG Hackathon Certificate
-                    </h4>
-                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
-                      30-hour Hackathon | GDG Bengaluru x Reva University
-                    </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+                {certificatesData.map((cert) => (
+                  <div key={cert.title} className="cert-item-row">
+                    <div>
+                      <h4 style={{ fontSize: '0.98rem', color: 'var(--text-bright)', marginBottom: '0.25rem' }}>
+                        {cert.title}
+                      </h4>
+                      <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.45' }}>
+                        {cert.description}
+                      </p>
+                    </div>
+                    <a
+                      href={CERTIFICATES_DRIVE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-preview-btn"
+                    >
+                      VIEW
+                    </a>
                   </div>
-                  <button
-                    onClick={() => setActiveCert({
-                      title: 'Google GDG Hackathon Certificate',
-                      image: '/gdg_hackathon_certificate.png'
-                    })}
-                    className="cert-preview-btn"
-                  >
-                    PREVIEW
-                  </button>
-                </div>
-
-                {/* OpenAI Hackathon */}
-                <div className="cert-item-row">
-                  <div>
-                    <h4 style={{ fontSize: '1.02rem', color: 'var(--text-bright)', marginBottom: '0.25rem' }}>
-                      OpenAI Hackathon Certificate
-                    </h4>
-                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
-                      OpenAI Academy x NxtWave Regional Buildathon
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => setActiveCert({
-                      title: 'OpenAI Hackathon Certificate',
-                      image: 'https://cdn1.ccbp.in/misc/openai-rg-c/IZXED27R4U.png'
-                    })}
-                    className="cert-preview-btn"
-                  >
-                    PREVIEW
-                  </button>
-                </div>
-
-                 {/* Agentic AI Day */}
-                <div className="cert-item-row">
-                  <div>
-                    <h4 style={{ fontSize: '1.02rem', color: 'var(--text-bright)', marginBottom: '0.25rem' }}>
-                      Agentic AI Day Certificate
-                    </h4>
-                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
-                      Google Cloud Agentic AI Day | Hack2skill
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => setActiveCert({
-                      title: 'Agentic AI Day Certificate',
-                      image: '/google_cloud_hackathon.png'
-                    })}
-                    className="cert-preview-btn"
-                  >
-                    PREVIEW
-                  </button>
-                </div>
+                ))}
               </div>
+
+              <a
+                href={CERTIFICATES_DRIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cert-view-all-btn"
+              >
+                View All Certificates
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
             </div>
           </MotionGlowCard>
         </div>
-
-        {/* Certificate Preview Modal Overlay */}
-        {activeCert && createPortal(
-          <div 
-            onClick={() => setActiveCert(null)}
-            className="cert-preview-overlay"
-          >
-            {/* Floating close button */}
-            <button
-              onClick={() => setActiveCert(null)}
-              className="cert-close-btn"
-              aria-label="Close Certificate Preview"
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-
-            {/* Image — constrained to half-screen size */}
-            <img
-              src={activeCert.image}
-              alt={activeCert.title}
-              onClick={(e) => e.stopPropagation()}
-              className="cert-preview-img"
-            />
-          </div>,
-          document.body
-        )}
 
         {/* Right Column: Skills */}
         <div className="about-skills">
