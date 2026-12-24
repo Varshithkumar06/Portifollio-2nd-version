@@ -1872,45 +1872,11 @@ section.visible {
   height: 44px;
   border-radius: 999px;
   cursor: pointer;
-  border: none !important;
-  animation: aura-island-float 3.4s ease-in-out infinite,
-             aura-island-glow 3.2s ease-in-out infinite;
-}
-
-/* Rotating neon rim glow around collapsed Dynamic Island */
-.aura-chatbot-container.collapsed::before {
-  content: '';
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  top: 50%;
-  left: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 190deg,
-    var(--primary) 245deg,
-    #22d3ee 295deg,
-    #a855f7 330deg,
-    transparent 360deg
-  );
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: aura-border-spin 3.2s linear infinite;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Inner solid mask so only a crisp 2px glowing border shines through */
-.aura-chatbot-container.collapsed .aura-chatbot-inner {
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
-  margin: 2px;
-  border-radius: 999px;
 }
 
 .aura-chatbot-container.collapsed:hover {
-  animation-play-state: paused;
-  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.35) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24) !important;
 }
 
 .aura-chatbot-container.expanded {
@@ -1934,36 +1900,6 @@ section.visible {
   border-radius: 999px;
   user-select: none;
   animation: fade-in-hdr 0.25s ease;
-}
-
-/* Diagonal sheen sweep gliding across the pill */
-.aura-island-pill::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(66, 133, 244, 0.16) 45%,
-    rgba(34, 211, 238, 0.22) 55%,
-    transparent 100%
-  );
-  transform: skewX(-20deg);
-  animation: aura-shimmer-sweep 3.4s ease-in-out infinite;
-  pointer-events: none;
-}
-
-:root.dark .aura-island-pill::after {
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(168, 85, 247, 0.22) 45%,
-    rgba(34, 211, 238, 0.28) 55%,
-    transparent 100%
-  );
 }
 
 .aura-island-spark {
@@ -2016,26 +1952,6 @@ section.visible {
   color: #f8fafc !important;
 }
 
-@keyframes aura-border-spin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@keyframes aura-island-float {
-  0%, 100% { transform: translateX(-50%) translateY(0) translateZ(0); }
-  50% { transform: translateX(-50%) translateY(-4px) translateZ(0); }
-}
-
-@keyframes aura-island-glow {
-  0%, 100% { box-shadow: 0 10px 26px rgba(37, 99, 235, 0.16), 0 0 0 0 rgba(34, 211, 238, 0.18); }
-  50% { box-shadow: 0 14px 36px rgba(37, 99, 235, 0.34), 0 0 18px 2px rgba(34, 211, 238, 0.32); }
-}
-
-@keyframes aura-shimmer-sweep {
-  0%, 45% { left: -75%; }
-  100% { left: 140%; }
-}
-
 @keyframes aura-spark-twinkle {
   0%, 100% { transform: scale(1) rotate(0deg); }
   35% { transform: scale(1.18) rotate(12deg); }
@@ -2053,9 +1969,6 @@ section.visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aura-chatbot-container.collapsed,
-  .aura-chatbot-container.collapsed::before,
-  .aura-island-pill::after,
   .aura-island-spark,
   .aura-island-dot::after,
   .aura-island-label {
