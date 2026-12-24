@@ -19,59 +19,59 @@ const CERTIFICATES_DRIVE_URL = 'https://drive.google.com/file/d/1a2FXarKfzqS9XJ3
 
 const certificatesData = [
   {
-    title: 'Google GDG Bengaluru – Build for Bengaluru',
+    title: 'GDG Bengaluru – Build for Bengaluru',
     type: 'Participation',
-    description: '30-hour hackathon organized by GDG Bengaluru (with GDG On Campus REVA University & Rotaract Club of Bangalore) on April 25th & 26th at Reva University (#BuildwithAI).',
+    description: '30-hour #BuildwithAI hackathon at Reva University (Apr 25–26).',
   },
   {
     title: 'PromptWars Virtual – Challenge 1',
     type: 'Achievement',
-    description: 'Google for Developers x Hack2skill · Ranked in the Top 400 Leaderboard building functional Generative AI applications.',
-    meta: '04/08/2026 · ID: 2026H2S04PWVCHL1-AT00236',
+    description: 'Top 400 Leaderboard · Google for Developers x Hack2skill.',
+    meta: '04/08/2026 · 2026H2S04PWVCHL1-AT00236',
   },
   {
     title: 'Google Cloud Agentic AI Day',
     type: 'Participation',
-    description: 'Google Cloud x Hack2skill · Submitted an innovative Agentic AI idea addressing real-world problems.',
-    meta: 'ID: 2025H2S06AID-I26971',
+    description: 'Agentic AI idea submission · Google Cloud x Hack2skill.',
+    meta: '2025H2S06AID-I26971',
   },
   {
     title: 'Bharatiya Antariksh Hackathon 2026',
     type: 'Participation',
-    description: 'Indian Space Research Organisation (ISRO) x Hack2skill · Successful idea submission solving real-world space challenges.',
-    meta: 'ID: 2026H2S06BAH-P06615',
+    description: 'ISRO x Hack2skill · Space challenges idea submission.',
+    meta: '2026H2S06BAH-P06615',
   },
   {
     title: 'LEAP Hackathon 2026-27 – Hubballi',
     type: 'Participant',
-    description: 'Govt. of Karnataka (Dept. of E, IT & Bt), K-tech, Startup Karnataka, LEAP & TiE Bangalore · Hackathon Series 2026-27.',
+    description: 'Govt. of Karnataka, K-tech, Startup Karnataka & TiE Bangalore.',
   },
   {
-    title: 'OpenAI Academy x NxtWave Buildathon',
+    title: 'OpenAI x NxtWave Buildathon',
     type: 'Participation',
-    description: '2-day regional buildathon in Karnataka as part of the OpenAI Academy learning community, issued by NxtWave.',
-    meta: 'Issued: 7-Dec-2025',
+    description: '2-day regional buildathon, Karnataka · OpenAI Academy.',
+    meta: '7-Dec-2025',
   },
   {
-    title: 'Google Cloud Gen AI Academy APAC – Cohort 2',
+    title: 'Gen AI Academy APAC – Cohort 2',
     type: 'Participation',
-    description: 'Google Cloud x Hack2skill · Applied Generative AI and Google Cloud technologies to real-world challenges.',
-    meta: '31/08/2026 · ID: 2026H2S08GCGENAIAPACC2H-P00079',
+    description: 'Google Cloud x Hack2skill · GenAI hackathon.',
+    meta: '31/08/2026 · 2026H2S08GCGENAIAPACC2H-P00079',
   },
   {
     title: 'LEAP Hackathon 2026-27 – Tumakuru',
     type: 'Participant',
-    description: 'Govt. of Karnataka (Dept. of E, IT & Bt), K-tech, Startup Karnataka, LEAP & TiE Bangalore · Hackathon Series 2026-27.',
+    description: 'Govt. of Karnataka, K-tech, Startup Karnataka & TiE Bangalore.',
   },
   {
-    title: 'OpenAI x GeeksforGeeks – Build with Codex',
+    title: 'OpenAI x GfG – Build with Codex',
     type: 'Completion',
-    description: 'Took part in Build with Codex, organised by GeeksforGeeks in collaboration with OpenAI, and built a project using Codex.',
+    description: 'Built a project using Codex · GeeksforGeeks x OpenAI.',
   },
   {
     title: 'Adobe University Hackathon',
     type: 'Participation',
-    description: 'Adobe & Unstop · Participated representing KLE Technological University (KLE Tech), Hubli.',
+    description: 'Adobe & Unstop · Represented KLE Tech, Hubli.',
   },
 ]
 

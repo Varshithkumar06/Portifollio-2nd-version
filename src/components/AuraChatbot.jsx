@@ -1,6 +1,77 @@
 import { useState, useRef, useEffect } from 'react'
 
+const CERTIFICATES_DRIVE_URL = 'https://drive.google.com/file/d/1a2FXarKfzqS9XJ32OcA0EtBZnbPMTv5b/view?usp=sharing'
+
 const KNOWLEDGE_BASE = [
+  {
+    keywords: ['promptwar', 'promptwars', 'prompt war', 'leaderboard', 'top 400', 'challenge 1'],
+    response: "**PromptWars Virtual – Challenge 1 (Certificate of Achievement)** — Google for Developers x Hack2skill:\n\n" +
+              "• Earned a definitive position in the **Top 400 Leaderboard** for Challenge 1 building functional, value-driven Generative AI applications.\n" +
+              "• **Date**: 04/08/2026 | **Certificate ID**: 2026H2S04PWVCHL1-AT00236\n" +
+              "• Also competed in **Promptwar Challenge 3** (Ranks 322, 124, and 386): [Source Code](https://github.com/Varshithkumar06/Promptwar-challenge-3)\n" +
+              `• [View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
+  {
+    keywords: ['isro', 'bharatiya', 'antariksh', 'space'],
+    response: "**Bharatiya Antariksh Hackathon 2026** — Presented by **ISRO** (powered by Hack2skill):\n\n" +
+              "• Certificate of Participation for successful idea submission solving real-world space challenges.\n" +
+              "• **Certificate ID**: 2026H2S06BAH-P06615\n" +
+              `• [View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
+  {
+    keywords: ['leap', 'k-tech', 'startup karnataka', 'tumakuru', 'hubballi hackathon', 'tie bangalore'],
+    response: "Varshith participated in **two events** in the **LEAP Hackathon Series 2026-27** (Govt. of Karnataka Dept. of E, IT & Bt, K-tech, Startup Karnataka, LEAP & TiE Bangalore):\n\n" +
+              "• **LEAP Hackathon 2026-27 – Hubballi** (Participant)\n" +
+              "• **LEAP Hackathon 2026-27 – Tumakuru** (Participant)\n" +
+              `• [View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
+  {
+    keywords: ['codex', 'geeksforgeeks', 'gfg', 'build with codex'],
+    response: "**OpenAI x GeeksforGeeks – Build with Codex** (Certificate of Completion):\n\n" +
+              "• Took part in Build with Codex, organised by GeeksforGeeks in collaboration with OpenAI, and built a project using Codex.\n" +
+              `• [View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
+  {
+    keywords: ['adobe', 'unstop'],
+    response: "**Adobe University Hackathon** (Certificate of Participation):\n\n" +
+              "• Organized by Adobe & Unstop — represented **KLE Technological University (KLE Tech), Hubli**.\n" +
+              `• [View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
+  {
+    keywords: ['cohort 2', 'gen ai academy', 'apac'],
+    response: "**Google Cloud Gen AI Academy APAC 2026 – Cohort 2 Hackathon** (powered by Hack2skill):\n\n" +
+              "• Applied Generative AI and Google Cloud technologies to build innovative solutions for real-world challenges.\n" +
+              "• **Date**: 31/08/2026 | **Certificate ID**: 2026H2S08GCGENAIAPACC2H-P00079\n" +
+              `• [View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
+  {
+    keywords: ['agentic ai day', 'hack2skill'],
+    response: "**Google Cloud Agentic AI Day** (Certificate of Participation, powered by Hack2skill):\n\n" +
+              "• Submitted an innovative Agentic AI idea harnessing intelligent agents for real-world problems.\n" +
+              "• **Certificate ID**: 2025H2S06AID-I26971\n" +
+              `• [View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
+  {
+    keywords: ['certificate', 'certificates', 'certification', 'certifications', 'achievements', 'skills boost', 'buildathon', 'hackathon', 'hackathons'],
+    response: "Varshith holds **10 verified hackathon, buildathon, and AI certificates**:\n\n" +
+              "• **Google GDG Bengaluru – Build for Bengaluru**: 30-hour #BuildwithAI hackathon at Reva University (April 25–26).\n" +
+              "• **PromptWars Virtual – Challenge 1 (Achievement)**: Top 400 Leaderboard, Google for Developers x Hack2skill (04/08/2026 | ID: 2026H2S04PWVCHL1-AT00236).\n" +
+              "• **Google Cloud Agentic AI Day**: Hack2skill, innovative Agentic AI idea submission (ID: 2025H2S06AID-I26971).\n" +
+              "• **Bharatiya Antariksh Hackathon 2026 (ISRO)**: Hack2skill, space challenges idea submission (ID: 2026H2S06BAH-P06615).\n" +
+              "• **LEAP Hackathon 2026-27 – Hubballi**: Govt. of Karnataka, K-tech, Startup Karnataka, LEAP & TiE Bangalore.\n" +
+              "• **OpenAI Academy x NxtWave Regional Buildathon – Karnataka**: 2-day buildathon (7-Dec-2025).\n" +
+              "• **Google Cloud Gen AI Academy APAC 2026 – Cohort 2**: Hack2skill (31/08/2026 | ID: 2026H2S08GCGENAIAPACC2H-P00079).\n" +
+              "• **LEAP Hackathon 2026-27 – Tumakuru**: Govt. of Karnataka, K-tech, Startup Karnataka, LEAP & TiE Bangalore.\n" +
+              "• **OpenAI x GeeksforGeeks – Build with Codex**: Certificate of Completion, built a project using Codex.\n" +
+              "• **Adobe University Hackathon**: Adobe & Unstop, representing KLE Tech Hubli.\n\n" +
+              `[View All Certificates (PDF)](${CERTIFICATES_DRIVE_URL})`
+  },
+  {
+    keywords: ['aws', 'amplify', 'amazon'],
+    response: "**AWS (Amazon Web Services)** is part of Varshith's DevOps & Cloud skillset:\n\n" +
+              "• Used in his **AIAS** AI SaaS platform alongside Docker, FastAPI, and Gemini AI. [Live Demo](https://aiasapp.me/) | [Source Code](https://github.com/Varshithkumar06/AIAS)\n" +
+              "• Also deploys modern React/Vite apps to **AWS Amplify**."
+  },
   {
     keywords: ['project', 'work', 'portfolio', 'code', 'repo', 'github', 'links'],
     response: "Hii! Varshith has built several exciting AI and Full Stack applications that showcase his expertise in Generative AI, RAG systems, and cloud deployments. Here is a quick overview:\n\n" +
@@ -44,19 +115,13 @@ const KNOWLEDGE_BASE = [
               "• [Source Code Repository](https://github.com/Varshithkumar06/Google-Cohort-1)"
   },
   {
-    keywords: ['promptwar', 'prompt', 'challenge', 'promptwar-challenge-3'],
-    response: "**Promptwar Challenge 3** highlights Varshith's advanced skills in prompt engineering, prompt chaining, and rapid prototyping. He achieved top rankings (Rank 322, 124, and 386) across these competitive developer hackathons.\n\n" +
-              "Check out the prompt workflows:\n" +
-              "• [Source Code Repository](https://github.com/Varshithkumar06/Promptwar-challenge-3)"
-  },
-  {
-    keywords: ['skills', 'tech', 'python', 'fastapi', 'docker', 'gcp', 'tensorflow', 'gemini', 'javascript', 'html', 'css', 'stack'],
-    response: "Varshith has a comprehensive backend and AI stack:\n\n" +
-              "• **Generative & Agentic AI**: Prompt engineering, RAG (Retrieval-Augmented Generation), LangChain, Vertex AI, Gemini, OpenAI APIs.\n" +
-              "• **Machine Learning & CV**: TensorFlow, Keras, OpenCV, CNN architectures, data preprocessing pipelines.\n" +
-              "• **Backend Systems**: Python, FastAPI, Flask, PostgreSQL (psycopg2), RESTful APIs, and database query optimization.\n" +
-              "• **Cloud & DevOps**: Google Cloud Platform (GCP), Cloud Run, Compute Engine, Docker containerization, Git/GitHub, Linux administration, and CI/CD.\n" +
-              "• **Frontend**: React, JavaScript (ES6+), HTML5, CSS3 (Glassmorphic responsive interfaces)."
+    keywords: ['skills', 'tech', 'python', 'fastapi', 'docker', 'gcp', 'tensorflow', 'gemini', 'javascript', 'html', 'css', 'stack', 'fine-tuning', 'data structures', 'algorithms', 'psycopg2', 'json orchestration', 'artifact registry', 'ci/cd', 'glassmorphic', 'responsive design', 'image classification', 'ai tools', 'software engineering', 'prompt engineering'],
+    response: "Varshith's complete technical skillset across 5 core areas:\n\n" +
+              "• **AI/ML & Frameworks**: Generative AI, Agentic AI, Advanced RAG Models, Prompt Engineering, LLM Integration, Fine-tuning, Deep Learning, Neural Networks, Image Classification, Model Training & Optimization, Google Gemini API, Vertex AI, TensorFlow.\n" +
+              "• **Development & Core CS**: Advanced Python, AI Tools & Frameworks, Data Structures, Algorithms, Software Engineering.\n" +
+              "• **Backend & Database**: FastAPI, Flask, PostgreSQL, SQL Query Optimization, REST APIs, psycopg2, JSON Orchestration.\n" +
+              "• **DevOps & Cloud**: AWS, Google Cloud Platform, Cloud-based AI Deployments, Docker, Cloud Run, Compute Engine, Artifact Registry, Git & GitHub, Linux System Administration, CI/CD.\n" +
+              "• **Frontend**: HTML & CSS, JavaScript, Responsive Design, Glassmorphic UI."
   },
   {
     keywords: ['education', 'university', 'college', 'mca', 'kle', 'm.c.a', 'bca', 'pu', 'degree'],
@@ -64,14 +129,6 @@ const KNOWLEDGE_BASE = [
               "• **Master of Computer Applications (MCA)**: Currently pursuing at **KLE Technological University, Hubballi** (Batch 2025–2027) with specialized training in cutting-edge GenAI and Cloud systems.\n" +
               "• **Bachelor of Computer Applications (BCA)**: Don Bosco Degree College, Chitradurga (Batch 2023–2025).\n" +
               "• **Pre-University (PU)**: Don Bosco PU College, Chitradurga (Batch 2020–2022)."
-  },
-  {
-    keywords: ['achievements', 'certifications', 'skills boost', 'buildathon', 'hackathon', 'hackathons'],
-    response: "Varshith is highly active in the developer community and hackathons. His achievements include:\n\n" +
-              "• **Google GDG Hackathon**: Participated in the 30-hour continuous buildathon at Reva University, Bangalore.\n" +
-              "• **OpenAI x NxtWave Regional Buildathon**: Participant in the 2-day buildathon in Karnataka. [OpenAI Certificate Link](https://cdn1.ccbp.in/misc/openai-rg-c/IZXED27R4U.png)\n" +
-              "• **Google Cloud Agentic AI Day**: Certified attendee for building AI agents on GCP.\n" +
-              "• **Google Cloud Skills Boost**: Completed verified labs and quests in cloud infrastructure and Vertex AI."
   },
   {
     keywords: ['assignments', 'assignment', 'daa', 'daa program'],
@@ -209,20 +266,58 @@ const KNOWLEDGE_BASE = [
   }
 ]
 
-const PLACEHOLDER_KEYWORDS = ['VK', 'AIAS', 'skills', 'MCA', 'projects', 'contact']
+const PLACEHOLDER_KEYWORDS = ['VK', 'certificates', 'skills', 'AIAS', 'MCA', 'projects']
 
 export default function AuraChatbot() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isPinned, setIsPinned] = useState(false)
   const [inputVal, setInputVal] = useState('')
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "Hii! I'm Aura-Mini, Varshith's console agent. Ask me anything about Varshith's credentials, skills, or projects!"
+      text: "Hii! I'm Aura-Mini, Varshith's console agent. Ask me anything about Varshith's 10 certificates, skills, or projects!"
     }
   ])
   const [isTyping, setIsTyping] = useState(false)
   const messagesEndRef = useRef(null)
   const chatbotRef = useRef(null)
+  const inputRef = useRef(null)
+  const collapseTimerRef = useRef(null)
+  const streamIntervalRef = useRef(null)
+
+  const clearCollapseTimer = () => {
+    if (collapseTimerRef.current) {
+      clearTimeout(collapseTimerRef.current)
+      collapseTimerRef.current = null
+    }
+  }
+
+  const collapseChat = () => {
+    clearCollapseTimer()
+    setIsPinned(false)
+    setIsOpen(false)
+  }
+
+  const handleMouseEnter = () => {
+    clearCollapseTimer()
+    setIsOpen(true)
+  }
+
+  const handleMouseLeave = () => {
+    if (isPinned || document.activeElement === inputRef.current || inputVal.trim()) return
+    clearCollapseTimer()
+    collapseTimerRef.current = setTimeout(() => {
+      setIsOpen(false)
+    }, 260)
+  }
+
+  // Cleanup timers on unmount
+  useEffect(() => {
+    return () => {
+      clearCollapseTimer()
+      if (streamIntervalRef.current) clearInterval(streamIntervalRef.current)
+    }
+  }, [])
 
   // Typewriter placeholder state
   const [placeholder, setPlaceholder] = useState('')
@@ -244,7 +339,7 @@ export default function AuraChatbot() {
         setPlaceholder(fullText.slice(0, charIndex + 1))
         setCharIndex((prev) => prev + 1)
         if (charIndex + 1 >= fullText.length) {
-          setTimeout(() => setIsDeleting(true), delayBeforeDelete)
+          pauseTimer = setTimeout(() => setIsDeleting(true), delayBeforeDelete)
         }
       } else {
         setPlaceholder(fullText.slice(0, charIndex - 1))
@@ -256,15 +351,19 @@ export default function AuraChatbot() {
       }
     }
 
+    let pauseTimer = null
     const timer = setTimeout(handleType, typeSpeed)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      if (pauseTimer) clearTimeout(pauseTimer)
+    }
   }, [charIndex, isDeleting, keywordIndex, typeSpeed, delayBeforeDelete])
 
   // Click outside detection to collapse the chatbot
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (chatbotRef.current && !chatbotRef.current.contains(event.target)) {
-        setIsOpen(false)
+        collapseChat()
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -275,10 +374,42 @@ export default function AuraChatbot() {
     }
   }, [])
 
+  // Stream a bot reply safely without mutating state objects
+  const streamBotResponse = (matchedResponse, intervalMs = 15) => {
+    if (streamIntervalRef.current) clearInterval(streamIntervalRef.current)
+    setMessages((prev) => [...prev, { sender: 'bot', text: '', isStreaming: true }])
+
+    let currentText = ""
+    let index = 0
+    streamIntervalRef.current = setInterval(() => {
+      currentText += matchedResponse.slice(index, index + 3)
+      index += 3
+      const done = index >= matchedResponse.length
+
+      setMessages((prev) => {
+        if (prev.length === 0) return prev
+        const next = prev.slice(0, -1)
+        const lastMsg = prev[prev.length - 1]
+        if (lastMsg && lastMsg.sender === 'bot') {
+          next.push(done ? { sender: 'bot', text: currentText } : { ...lastMsg, text: currentText })
+          return next
+        }
+        return prev
+      })
+
+      if (done) {
+        clearInterval(streamIntervalRef.current)
+        streamIntervalRef.current = null
+      }
+    }, intervalMs)
+  }
+
   // Listen for open events from other components (like hero search or skill clicks)
   useEffect(() => {
     const handleOpen = (e) => {
+      clearCollapseTimer()
       setIsOpen(true)
+      setIsPinned(true)
       if (e.detail?.query) {
         const queryText = e.detail.query
         
@@ -304,42 +435,12 @@ export default function AuraChatbot() {
             matchedResponse = `Varshith has strong experience in **${queryText}**! He applies this skill across his main AI projects (such as **AIAS** for agentic systems or **Images Preprocessing Pipeline** for model training). You can view details about these projects in the Projects section above!`
           }
           
-          // Stream the bot response
-          setMessages((prev) => [...prev, { sender: 'bot', text: '', isStreaming: true }])
-          
-          let currentText = ""
-          let index = 0
-          const streamInterval = setInterval(() => {
-            currentText += matchedResponse.slice(index, index + 3)
-            index += 3
-            
-            setMessages((prev) => {
-              const next = [...prev]
-              const lastMsg = next[next.length - 1]
-              if (lastMsg && lastMsg.sender === 'bot') {
-                lastMsg.text = currentText
-              }
-              return next
-            })
-            
-            if (index >= matchedResponse.length) {
-              clearInterval(streamInterval)
-              setMessages((prev) => {
-                const next = [...prev]
-                const lastMsg = next[next.length - 1]
-                if (lastMsg && lastMsg.sender === 'bot') {
-                  delete lastMsg.isStreaming
-                }
-                return next
-              })
-            }
-          }, 20)
+          streamBotResponse(matchedResponse, 20)
         }, 600)
       } else if (e.detail?.focusInput) {
         setTimeout(() => {
-          const inputEl = chatbotRef.current?.querySelector('input')
-          if (inputEl) inputEl.focus()
-        }, 120)
+          if (inputRef.current) inputRef.current.focus()
+        }, 180)
       }
     }
     window.addEventListener('open-aura-chatbot', handleOpen)
@@ -360,6 +461,7 @@ export default function AuraChatbot() {
     const userMessage = inputVal.trim()
     setMessages((prev) => [...prev, { sender: 'user', text: userMessage }])
     setInputVal('')
+    setIsPinned(true)
     setIsTyping(true)
 
     // Simulate standard Google Cloud console answer summarization lag
@@ -377,43 +479,11 @@ export default function AuraChatbot() {
       }
 
       if (!matchedResponse) {
-        matchedResponse = "Hii! I'm not fully sure about that detail, but I can tell you all about Varshith's key AI projects (like AIAS or Agrilens), his skills in FastAPI and Google Cloud, his hackathon experiences, or how to contact him directly! What would you like to know?"
+        matchedResponse = "Hii! I'm not fully sure about that detail, but I can tell you all about Varshith's 10 certificates, his skills (AI/ML, FastAPI, PostgreSQL, AWS, GCP, Docker), his key AI projects (like AIAS or Agrilens), or how to contact him directly! What would you like to know?"
       }
 
-      // Add empty message that will be streamed
-      setMessages((prev) => [...prev, { sender: 'bot', text: '', isStreaming: true }])
-
-      // Stream the response character by character
-      let currentText = ""
-      let index = 0
-      const streamInterval = setInterval(() => {
-        // Add 3 characters at a time for a fast, responsive streaming effect
-        currentText += matchedResponse.slice(index, index + 3)
-        index += 3
-
-        setMessages((prev) => {
-          const next = [...prev]
-          const lastMsg = next[next.length - 1]
-          if (lastMsg && lastMsg.sender === 'bot') {
-            lastMsg.text = currentText
-          }
-          return next
-        })
-
-        if (index >= matchedResponse.length) {
-          clearInterval(streamInterval)
-          setMessages((prev) => {
-            const next = [...prev]
-            const lastMsg = next[next.length - 1]
-            if (lastMsg && lastMsg.sender === 'bot') {
-              lastMsg.isStreaming = false
-            }
-            return next
-          })
-        }
-      }, 15)
-
-    }, 1200)
+      streamBotResponse(matchedResponse, 15)
+    }, 900)
   }
 
   // Format responses containing bullet points, bold markdown, and links
@@ -489,101 +559,127 @@ export default function AuraChatbot() {
     <div
       ref={chatbotRef}
       className={`aura-chatbot-container ${isOpen ? 'expanded' : 'collapsed'}`}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
       <div className="aura-chatbot-inner">
-        
-        {/* Expanded Chat Header */}
-        {isOpen && (
-          <div className="aura-chatbot-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              {/* Spark/Gemini logo */}
-              <svg viewBox="0 0 24 24" fill="none" style={{ width: 18, height: 18 }}>
-                <path d="M12 3c.13 2.87 1.13 3.87 4 4-2.87.13-3.87 1.13-4 4-.13-2.87-1.13-3.87-4-4 2.87-.13 3.87-1.13 4-4z" fill="#4285F4" />
-                <path d="M18 13c.07 1.43.57 1.93 2 2-1.43.07-1.93.57-2 2-.07-1.43-.57-1.93-2-2 1.43-.07 1.93-.57 2-2z" fill="#34A853" />
-              </svg>
-              <span className="aura-chatbot-title">Ask about Varshith</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span className="aura-badge">Aura-Mini</span>
-              <button onClick={() => setIsOpen(false)} className="aura-chatbot-close-btn" aria-label="Minimize Chat">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </div>
+        {!isOpen ? (
+          <div
+            className="aura-island-pill"
+            role="button"
+            tabIndex={0}
+            aria-label="Open Aura-Mini chatbot"
+            onClick={() => {
+              clearCollapseTimer()
+              setIsOpen(true)
+              setIsPinned(true)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                clearCollapseTimer()
+                setIsOpen(true)
+                setIsPinned(true)
+              }
+            }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" style={{ width: 16, height: 16, flexShrink: 0 }}>
+              <path d="M12 3c.13 2.87 1.13 3.87 4 4-2.87.13-3.87 1.13-4 4-.13-2.87-1.13-3.87-4-4 2.87-.13 3.87-1.13 4-4z" fill="#4285F4" />
+              <path d="M18 13c.07 1.43.57 1.93 2 2-1.43.07-1.93.57-2 2-.07-1.43-.57-1.93-2-2 1.43-.07 1.93-.57 2-2z" fill="#34A853" />
+            </svg>
+            <span className="aura-island-label">Aura-Mini</span>
+            <span className="aura-island-dot" />
           </div>
-        )}
+        ) : (
+          <>
+            {/* Expanded Chat Header */}
+            <div className="aura-chatbot-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                {/* Spark/Gemini logo */}
+                <svg viewBox="0 0 24 24" fill="none" style={{ width: 18, height: 18 }}>
+                  <path d="M12 3c.13 2.87 1.13 3.87 4 4-2.87.13-3.87 1.13-4 4-.13-2.87-1.13-3.87-4-4 2.87-.13 3.87-1.13 4-4z" fill="#4285F4" />
+                  <path d="M18 13c.07 1.43.57 1.93 2 2-1.43.07-1.93.57-2 2-.07-1.43-.57-1.93-2-2 1.43-.07 1.93-.57 2-2z" fill="#34A853" />
+                </svg>
+                <span className="aura-chatbot-title">Ask about Varshith</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <span className="aura-badge">Aura-Mini</span>
+                <button onClick={collapseChat} className="aura-chatbot-close-btn" aria-label="Minimize Chat">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+            </div>
 
-        {/* Expanded Chat History Panel */}
-        {isOpen && (
-          <div className="aura-chatbot-body">
-            {messages.map((msg, idx) => (
-              <div key={idx} className={`aura-chat-bubble-container ${msg.sender}`}>
-                {msg.sender === 'bot' && (
+            {/* Expanded Chat History Panel */}
+            <div className="aura-chatbot-body">
+              {messages.map((msg, idx) => (
+                <div key={idx} className={`aura-chat-bubble-container ${msg.sender}`}>
+                  {msg.sender === 'bot' && (
+                    <div className="aura-avatar">
+                      <span>A</span>
+                    </div>
+                  )}
+                  <div className={`aura-chat-bubble ${msg.sender}`}>
+                    {msg.sender === 'bot' ? renderMessageText(msg.text) : <p>{msg.text}</p>}
+                  </div>
+                </div>
+              ))}
+
+              {/* Summarizing Loader State */}
+              {isTyping && (
+                <div className="aura-chat-loader-container">
                   <div className="aura-avatar">
                     <span>A</span>
                   </div>
-                )}
-                <div className={`aura-chat-bubble ${msg.sender}`}>
-                  {msg.sender === 'bot' ? renderMessageText(msg.text) : <p>{msg.text}</p>}
-                </div>
-              </div>
-            ))}
-
-            {/* Summarizing Loader State */}
-            {isTyping && (
-              <div className="aura-chat-loader-container">
-                <div className="aura-avatar">
-                  <span>A</span>
-                </div>
-                <div className="aura-chat-loader-bubble">
-                  <div className="aura-loading-svg-wrapper">
-                    {/* Animated loading ring */}
-                    <svg className="aura-lottie-loader" viewBox="0 0 32 32">
-                      <circle cx="16" cy="16" r="14" fill="none" stroke="var(--primary)" strokeWidth="3" strokeDasharray="45 45" />
-                    </svg>
+                  <div className="aura-chat-loader-bubble">
+                    <div className="aura-loading-svg-wrapper">
+                      {/* Animated loading ring */}
+                      <svg className="aura-lottie-loader" viewBox="0 0 32 32">
+                        <circle cx="16" cy="16" r="14" fill="none" stroke="var(--primary)" strokeWidth="3" strokeDasharray="45 45" />
+                      </svg>
+                    </div>
+                    <div className="aura-loader-label">Summarizing answer...</div>
                   </div>
-                  <div className="aura-loader-label">Summarizing answer...</div>
                 </div>
-              </div>
-            )}
-            <div ref={messagesEndRef} />
-          </div>
-        )}
-
-        {/* Chat Input Pill (Visible in both Collapsed and Expanded States) */}
-        <form onSubmit={handleSend} className={`aura-chatbot-form ${isOpen ? 'expanded-form' : 'collapsed-form'}`}>
-          <div className="aura-chatbot-input-container" onClick={() => setIsOpen(true)}>
-            <input
-              type="text"
-              value={inputVal}
-              onChange={(e) => setInputVal(e.target.value)}
-              onFocus={() => setIsOpen(true)}
-              onKeyDown={(e) => e.stopPropagation()}
-              placeholder={placeholder || "Ask anything about VK"}
-              aria-label="Ask anything about VK"
-              autoComplete="off"
-            />
-            <button
-              type="submit"
-              disabled={!inputVal.trim() || isTyping}
-              className="aura-chatbot-send-btn"
-              aria-label="Send message"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-              </svg>
-            </button>
-          </div>
-          {isOpen && (
-            <div className="aura-chatbot-credits">
-              Built with <span style={{ color: 'var(--primary)', fontWeight: '600' }}>Aura-Mini</span>
+              )}
+              <div ref={messagesEndRef} />
             </div>
-          )}
-        </form>
 
+            {/* Chat Input Bar */}
+            <form onSubmit={handleSend} className="aura-chatbot-form expanded-form">
+              <div className="aura-chatbot-input-container">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={inputVal}
+                  onChange={(e) => setInputVal(e.target.value)}
+                  onFocus={() => setIsPinned(true)}
+                  onKeyDown={(e) => e.stopPropagation()}
+                  placeholder={placeholder || "Ask anything about VK"}
+                  aria-label="Ask anything about VK"
+                  autoComplete="off"
+                />
+                <button
+                  type="submit"
+                  disabled={!inputVal.trim() || isTyping}
+                  className="aura-chatbot-send-btn"
+                  aria-label="Send message"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
+              <div className="aura-chatbot-credits">
+                Built with <span style={{ color: 'var(--primary)', fontWeight: '600' }}>Aura-Mini</span>
+              </div>
+            </form>
+          </>
+        )}
       </div>
     </div>
   )
