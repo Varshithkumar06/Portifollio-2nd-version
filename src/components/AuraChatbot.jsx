@@ -267,10 +267,12 @@ const KNOWLEDGE_BASE = [
 ]
 
 const PLACEHOLDER_KEYWORDS = ['VK', 'certificates', 'skills', 'AIAS', 'MCA', 'projects']
+const PILL_LABELS = ['Aura-Mini', 'Ask me anything', '10 Certificates', 'Explore Skills', 'View Projects']
 
 export default function AuraChatbot() {
   const [isOpen, setIsOpen] = useState(false)
   const [isPinned, setIsPinned] = useState(false)
+  const [pillLabelIdx, setPillLabelIdx] = useState(0)
   const [inputVal, setInputVal] = useState('')
   const [messages, setMessages] = useState([
     {
@@ -318,6 +320,15 @@ export default function AuraChatbot() {
       if (streamIntervalRef.current) clearInterval(streamIntervalRef.current)
     }
   }, [])
+
+  // Cycle inviting micro-prompts while collapsed
+  useEffect(() => {
+    if (isOpen) return
+    const id = setInterval(() => {
+      setPillLabelIdx((prev) => (prev + 1) % PILL_LABELS.length)
+    }, 2400)
+    return () => clearInterval(id)
+  }, [isOpen])
 
   // Typewriter placeholder state
   const [placeholder, setPlaceholder] = useState('')
@@ -583,11 +594,15 @@ export default function AuraChatbot() {
               }
             }}
           >
-            <svg viewBox="0 0 24 24" fill="none" style={{ width: 16, height: 16, flexShrink: 0 }}>
+            <svg className="aura-island-spark" viewBox="0 0 24 24" fill="none">
               <path d="M12 3c.13 2.87 1.13 3.87 4 4-2.87.13-3.87 1.13-4 4-.13-2.87-1.13-3.87-4-4 2.87-.13 3.87-1.13 4-4z" fill="#4285F4" />
               <path d="M18 13c.07 1.43.57 1.93 2 2-1.43.07-1.93.57-2 2-.07-1.43-.57-1.93-2-2 1.43-.07 1.93-.57 2-2z" fill="#34A853" />
             </svg>
-            <span className="aura-island-label">Aura-Mini</span>
+            <span className="aura-island-label-wrap">
+              <span key={pillLabelIdx} className="aura-island-label">
+                {PILL_LABELS[pillLabelIdx]}
+              </span>
+            </span>
             <span className="aura-island-dot" />
           </div>
         ) : (
