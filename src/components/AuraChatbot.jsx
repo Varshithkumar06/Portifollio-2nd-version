@@ -270,8 +270,8 @@ const PLACEHOLDER_KEYWORDS = ['VK', 'certificates', 'skills', 'AIAS', 'MCA', 'pr
 const PILL_LABELS = ['Aura-Mini', 'Ask me anything', '10 Certificates', 'Explore Skills', 'View Projects']
 
 export default function AuraChatbot() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [isPinned, setIsPinned] = useState(false)
+  // 'collapsed' = compact pill, 'input' = wide input bar on hover, 'expanded' = full chatbox after send
+  const [viewMode, setViewMode] = useState('collapsed')
   const [pillLabelIdx, setPillLabelIdx] = useState(0)
   const [inputVal, setInputVal] = useState('')
   const [messages, setMessages] = useState([
@@ -296,21 +296,24 @@ export default function AuraChatbot() {
 
   const collapseChat = () => {
     clearCollapseTimer()
-    setIsPinned(false)
-    setIsOpen(false)
+    setViewMode('collapsed')
   }
 
   const handleMouseEnter = () => {
     clearCollapseTimer()
-    setIsOpen(true)
+    setViewMode((prev) => (prev === 'collapsed' ? 'input' : prev))
   }
 
   const handleMouseLeave = () => {
-    if (isPinned || document.activeElement === inputRef.current || inputVal.trim()) return
-    clearCollapseTimer()
-    collapseTimerRef.current = setTimeout(() => {
-      setIsOpen(false)
-    }, 260)
+    if (document.activeElement === inputRef.current || inputVal.trim()) return
+    setViewMode((prev) => {
+      if (prev !== 'input') return prev
+      clearCollapseTimer()
+      collapseTimerRef.current = setTimeout(() => {
+        setViewMode((current) => (current === 'input' ? 'collapsed' : current))
+      }, 260)
+      return prev
+    })
   }
 
   // Cleanup timers on unmount
@@ -323,12 +326,12 @@ export default function AuraChatbot() {
 
   // Cycle inviting micro-prompts while collapsed
   useEffect(() => {
-    if (isOpen) return
+    if (viewMode !== 'collapsed') return
     const id = setInterval(() => {
       setPillLabelIdx((prev) => (prev + 1) % PILL_LABELS.length)
     }, 2400)
     return () => clearInterval(id)
-  }, [isOpen])
+  }, [viewMode])
 
   // Typewriter placeholder state
   const [placeholder, setPlaceholder] = useState('')
@@ -419,9 +422,8 @@ export default function AuraChatbot() {
   useEffect(() => {
     const handleOpen = (e) => {
       clearCollapseTimer()
-      setIsOpen(true)
-      setIsPinned(true)
       if (e.detail?.query) {
+        setViewMode('expanded')
         const queryText = e.detail.query
         
         // Add the user message first
@@ -449,6 +451,7 @@ export default function AuraChatbot() {
           streamBotResponse(matchedResponse, 20)
         }, 600)
       } else if (e.detail?.focusInput) {
+        setViewMode('input')
         setTimeout(() => {
           if (inputRef.current) inputRef.current.focus()
         }, 180)
@@ -472,7 +475,7 @@ export default function AuraChatbot() {
     const userMessage = inputVal.trim()
     setMessages((prev) => [...prev, { sender: 'user', text: userMessage }])
     setInputVal('')
-    setIsPinned(true)
+    setViewMode('expanded')
     setIsTyping(true)
 
     // Simulate standard Google Cloud console answer summarization lag
@@ -569,28 +572,28 @@ export default function AuraChatbot() {
   return (
     <div
       ref={chatbotRef}
-      className={`aura-chatbot-container ${isOpen ? 'expanded' : 'collapsed'}`}
+      className={`aura-chatbot-container ${viewMode}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       <div className="aura-chatbot-inner">
-        {!isOpen ? (
+        {viewMode === 'collapsed' && (
           <div
             className="aura-island-pill"
             role="button"
             tabIndex={0}
-            aria-label="Open Aura-Mini chatbot"
+            aria-label="Open Aura-Mini prompt bar"
             onClick={() => {
               clearCollapseTimer()
-              setIsOpen(true)
-              setIsPinned(true)
+              setViewMode('input')
+              setTimeout(() => inputRef.current?.focus(), 160)
             }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault()
                 clearCollapseTimer()
-                setIsOpen(true)
-                setIsPinned(true)
+                setViewMode('input')
+                setTimeout(() => inputRef.current?.focus(), 160)
               }
             }}
           >
@@ -605,7 +608,9 @@ export default function AuraChatbot() {
             </span>
             <span className="aura-island-dot" />
           </div>
-        ) : (
+        )}
+
+        {viewMode === 'expanded' && (
           <>
             {/* Expanded Chat Header */}
             <div className="aura-chatbot-header">
@@ -662,38 +667,40 @@ export default function AuraChatbot() {
               )}
               <div ref={messagesEndRef} />
             </div>
+          </>
+        )}
 
-            {/* Chat Input Bar */}
-            <form onSubmit={handleSend} className="aura-chatbot-form expanded-form">
-              <div className="aura-chatbot-input-container">
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={inputVal}
-                  onChange={(e) => setInputVal(e.target.value)}
-                  onFocus={() => setIsPinned(true)}
-                  onKeyDown={(e) => e.stopPropagation()}
-                  placeholder={placeholder || "Ask anything about VK"}
-                  aria-label="Ask anything about VK"
-                  autoComplete="off"
-                />
-                <button
-                  type="submit"
-                  disabled={!inputVal.trim() || isTyping}
-                  className="aura-chatbot-send-btn"
-                  aria-label="Send message"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13" />
-                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                  </svg>
-                </button>
-              </div>
+        {viewMode !== 'collapsed' && (
+          <form onSubmit={handleSend} className={`aura-chatbot-form ${viewMode === 'expanded' ? 'expanded-form' : 'input-only-form'}`}>
+            <div className="aura-chatbot-input-container">
+              <input
+                ref={inputRef}
+                type="text"
+                value={inputVal}
+                onChange={(e) => setInputVal(e.target.value)}
+                onKeyDown={(e) => e.stopPropagation()}
+                placeholder={placeholder || "Ask anything about VK..."}
+                aria-label="Ask anything about VK"
+                autoComplete="off"
+              />
+              <button
+                type="submit"
+                disabled={!inputVal.trim() || isTyping}
+                className="aura-chatbot-send-btn"
+                aria-label="Send message"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </div>
+            {viewMode === 'expanded' && (
               <div className="aura-chatbot-credits">
                 Built with <span style={{ color: 'var(--primary)', fontWeight: '600' }}>Aura-Mini</span>
               </div>
-            </form>
-          </>
+            )}
+          </form>
         )}
       </div>
     </div>

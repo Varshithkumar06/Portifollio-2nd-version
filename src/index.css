@@ -1879,6 +1879,12 @@ section.visible {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24) !important;
 }
 
+.aura-chatbot-container.input {
+  width: 460px;
+  height: 50px;
+  border-radius: 999px;
+}
+
 .aura-chatbot-container.expanded {
   width: 440px;
   height: 480px;
@@ -2237,6 +2243,21 @@ section.visible {
   align-items: center;
 }
 
+.aura-chatbot-form.input-only-form {
+  padding: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.aura-chatbot-form.input-only-form .aura-chatbot-input-container {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  height: 100%;
+  padding: 0 0.4rem 0 1.25rem;
+}
+
 .aura-chatbot-form.expanded-form {
   padding: 0.75rem 1rem 0.85rem;
   border-top: 1px solid #e2e8f0 !important;
@@ -2350,6 +2371,11 @@ section.visible {
   .aura-chatbot-container.collapsed {
     width: 168px;
     height: 42px;
+    bottom: 1rem;
+  }
+  .aura-chatbot-container.input {
+    width: calc(100vw - 2rem);
+    height: 48px;
     bottom: 1rem;
   }
   .aura-chatbot-container.expanded {
